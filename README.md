@@ -22,4 +22,7 @@ Then open http://localhost:8000. Don't hand-edit the built pages: a rebuild over
 - Replace the stand-in photographs in `assets/img/` with LLX photos, then update `credits-list.html` and rebuild.
 - Confirm the service names, descriptions and process wording; they were drafted without company details.
 - Set `INSTAGRAM_URL` and `TIKTOK_URL` in `build.py` to the company profiles.
+- Raffle (`raffle.html`): set `RAFFLE_FORM_ENDPOINT` in `build.py`, or entries are not received.
+  Before opening it, have an attorney confirm a paid raffle is legal where you operate, and publish official rules
+  (ticket price, draw date, eligibility, refunds, what "free setup" covers) and a privacy notice.
 - Add the logo, domain and contact details.

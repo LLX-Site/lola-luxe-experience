@@ -14,10 +14,14 @@ TIKTOK_URL = "https://www.tiktok.com/"
 IG_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>'
 TIKTOK_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1.084 -0.481 21.823 25.033" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'
 
+# TEMPORARY: the address that receives raffle entries (a form service such as Formspree).
+# While this is empty the form tells visitors that nothing was sent.
+RAFFLE_FORM_ENDPOINT = ""
+
 NAME = "Lola Luxe Experience"
 ACTION = "Book a consultation"
 NAV = [("about.html", "About"), ("services.html", "Services"),
-       ("gallery.html", "Gallery"), ("inquire.html", "Inquire")]
+       ("gallery.html", "Gallery"), ("inquire.html", "Inquire"), ("raffle.html", "Raffle")]
 
 # Stand-in photographs (see assets/img/credits.json). id: (width, height, largest file, alt)
 PHOTOS = {
@@ -127,7 +131,7 @@ def footer(title, line, photo=None):
 </footer>'''
 
 
-def page(filename, title, description, body, foot, moment=False):
+def page(filename, title, description, body, foot, moment=False, bar=None):
     preload = ('<script>document.documentElement.classList.add(\'mo-js\');setTimeout(()=>document.documentElement.classList.add(\'mo-safe\'),2500)</script>\n'
                '<link rel="modulepreload" href="assets/moments/moments.js">\n'
                '<link rel="modulepreload" href="assets/moments/lib.js">\n'
@@ -165,7 +169,7 @@ def page(filename, title, description, body, foot, moment=False):
 {body}
 </main>
 {foot}
-<nav class="actionbar" aria-label="Book">{button()}</nav>
+<nav class="actionbar" aria-label="Quick actions">{bar or button()}</nav>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
@@ -316,6 +320,87 @@ page("inquire.html", f"Inquire: {NAME}",
      "Send an inquiry to Lola Luxe Experience through HoneyBook and set up a consultation.",
      inquire, footer("Send your event inquiry", "The form opens in HoneyBook."))
 
+# ---------- Christmas raffle for 2027 couples ----------
+def field(name, label, error="", kind="text", required=True, auto="off", extra=""):
+    req = "required" if required else ""
+    err = f'aria-describedby="r-{name}-err"' if required else ""
+    line = f'<p class="field__error" id="r-{name}-err" hidden>{error}</p>' if required else ""
+    return (f'<div class="field"><label for="r-{name}">{label}</label>'
+            f'<input id="r-{name}" name="{name}" type="{kind}" autocomplete="{auto}" {extra} {req} {err}>{line}</div>')
+
+
+def yes_no(name, question):
+    options = "".join(
+        f'<label class="choice"><input type="radio" name="{name}" value="{v}" required aria-describedby="r-{name}-err"> {v}</label>'
+        for v in ("Yes", "No"))
+    return (f'<fieldset class="choices"><legend>{question}</legend>{options}'
+            f'<p class="field__error" id="r-{name}-err" hidden>Choose yes or no.</p></fieldset>')
+
+
+ENDPOINT = RAFFLE_FORM_ENDPOINT or "/raffle-entries"
+FAILED = ("Not sent. Your answers are still here; try again." if RAFFLE_FORM_ENDPOINT
+          else "The form is not open yet, so nothing was sent.")
+
+raffle_form = (
+    f'<form class="form" action="{ENDPOINT}" method="post" data-endpoint="{ENDPOINT}" '
+    'data-sent="Your raffle form is in. Lola will review it and send your HoneyBook quote." '
+    f'data-failed="{FAILED}" data-fix="Check the marked answers." novalidate>'
+    + field("your_name", "Your full name", "Write your first and last name.", auto="name")
+    + field("partner_name", "Your partner's full name", "Write your partner's first and last name.")
+    + field("email", "Email", "Write an email address with an @.", kind="email", auto="email")
+    + field("phone", "Phone number", "Write a number we can reach you on.", kind="tel", auto="tel")
+    + field("wedding_date", "Wedding date in 2027", "Choose a date in 2027.", kind="date",
+            extra='min="2027-01-01" max="2027-12-31"')
+    + field("location", "Wedding location (city and state)", "Write the city and state.")
+    + field("guest_count", "Estimated guest count", "Write the number of guests.", kind="number",
+            extra='min="1" inputmode="numeric"')
+    + field("venue_name", "Venue name, if you have one", required=False)
+    + yes_no("venue_booked", "Is your venue booked?")
+    + yes_no("wedding_planner", "Do you have a wedding planner?")
+    + '<div class="field field--full"><label for="r-notes">Anything else we should know? (optional)</label>'
+      '<textarea id="r-notes" name="notes"></textarea></div>'
+    + f'<div class="btn-row"><button class="btn btn--primary" type="submit">Send our raffle form{ARROW}</button></div>'
+      '<p class="form__status" role="status" data-form-status></p>'
+      '<p class="t-small muted field--full">Sending the form is free and does not enter you yet.</p></form>')
+
+fill = button("primary", "Fill out the form", "#enter")
+raffle = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero-split">
+      <div class="hero-copy span-5">
+        <h1 id="hero-h">Event planning raffle for 2027 weddings</h1>
+        <p class="t-lead">A Christmas raffle for couples marrying in 2027. The winners get their wedding setup free. Entry takes a paid ticket.</p>
+        <div class="btn-row">{fill}{button("secondary", "See how it works", "#how")}</div>
+      </div>
+      <div class="hero-visual frame frame--photo span-6 start-7">{img("hands", "(max-width: 639px) 190vw, 80vw", eager=True)}</div>
+    </div>
+  </div>
+</section>
+<section class="section ground-sage" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="how-h">Event raffle steps</h2></div>
+    <div class="grid grid--top fill">
+      <ul class="rows span-6">
+        <li><span class="rows__name">1. Fill out the form</span><p>Tell us when and where you are getting married.</p></li>
+        <li><span class="rows__name">2. Lola reviews it</span><p>Each form is approved before a ticket is offered.</p></li>
+        <li><span class="rows__name">3. Get your HoneyBook quote</span><p>Lola sends it to approved couples.</p></li>
+        <li><span class="rows__name">4. Pay to enter</span><p>Once you pay, you are in the raffle.</p></li>
+        <li><span class="rows__name">Not drawn?</span><p>What you paid becomes a deposit toward your wedding with us.</p></li>
+      </ul>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 50vw")}</div>
+    </div>
+  </div>
+</section>
+<section class="section form-section booking-form" style="--hm: 2" id="enter" aria-labelledby="enter-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="enter-h">Event raffle entry form</h2></div>
+    {raffle_form}
+  </div>
+</section>'''
+page("raffle.html", f"2027 wedding raffle: {NAME}",
+     "A Christmas raffle for couples marrying in 2027: send the form, get approved, pay your HoneyBook quote to enter.",
+     raffle, footer("Ask us about your wedding", "A consultation covers your date, venue and plans."), bar=fill)
+
 # ---------- Photograph credits (the list lives in credits-list.html) ----------
 credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" style="height:auto">
   <div class="wrap" style="height:auto">
@@ -326,4 +411,4 @@ credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" 
 page("credits.html", f"Photograph credits: {NAME}",
      "Photographers, licences and source pages of the photographs on this website.",
      credits, footer("Plan your event with us", "Start with a consultation about your date and occasion."))
-print("built 6 pages")
+print("built 7 pages")

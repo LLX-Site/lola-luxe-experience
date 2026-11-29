@@ -57,3 +57,16 @@ header.nav { border-bottom-color: var(--brand-gold); }
 
 /* footer social links: full 44px tap targets */
 .footer__legal .socials a { width: 44px; height: 44px; }
+
+/* raffle form: four answers a row on a desktop, two on a tablet, one on a phone */
+.form-section .form { gap: var(--s-4); width: 100%; }
+.form-section .field { gap: 4px; align-content: start; }
+.form-section .field textarea { min-height: 80px; }
+@media (min-width: 1024px) { .form-section .form { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #how .rows > li { padding-block: 6px; } #how .section-head { margin-bottom: 16px; } }
+.choices { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-content: start; column-gap: var(--s-5); font-size: var(--t-small); }
+.choices legend { padding: 0; margin-bottom: var(--s-2); font-weight: 500; float: left; width: 100%; }
+.choice { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: var(--t-body); }
+.choice input { width: 20px; height: 20px; flex: none; accent-color: var(--p-action); }
+.choices .field__error { width: 100%; }
+@media (min-width: 1024px) { .form-section .choices { grid-column: span 2; } }
