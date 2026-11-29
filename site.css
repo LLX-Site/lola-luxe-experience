@@ -1,0 +1,72 @@
+/* Lola Luxe Experience: brand tokens and the few page rules. Linked after the kit so it wins. */
+:root {
+  /* ivory ground, tan surface, olive action, deep olive dark band */
+  --p-bg: #f7f3e8; --p-surface: #ebe1cc; --p-ink: #2a2e1e; --p-muted: #55574a;
+  --p-accent: #565e2f; --p-accent-ink: #f7f3e8; --p-action: #565e2f; --p-action-ink: #f7f3e8;
+  --p-inv-bg: #343a20; --p-inv-surface: #414829; --p-inv-ink: #f7f3e8; --p-inv-muted: #c3c3ae;
+  --p-inv-accent: #d9c48f; --p-inv-accent-ink: #2a2e1e; --p-inv-action: #f7f3e8; --p-inv-action-ink: #2a2e1e;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --ly-scale: 1.12;
+  --brand-sage: #c6ceb2;
+  --brand-gold: #a98a45;
+}
+
+.mark { background: var(--brand-gold); }
+main > .section.ground-sage { background: var(--brand-sage); --muted: #3f4234; }
+.footer { background: var(--p-surface); }
+
+.cards-3 .card h3 { margin-top: var(--s-4); }
+.cards-3 a.card { text-decoration: none; color: inherit; }
+
+.grid.wall { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.wall > figure { margin: 0; position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-md); }
+.wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) {
+  .grid.wall { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .wall > figure.span-4 { grid-column: span 6; }
+}
+
+/* tablet and phone: each service card is a photo-and-text row, so the three fit one screen */
+@media (max-width: 1023px) {
+  .cards-3 > a.card.span-4 { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto 1fr; column-gap: var(--s-4); align-items: start; }
+  .cards-3 > .card .frame { grid-row: 1 / 3; --ratio: 125%; }
+  .cards-3 > .card h3 { margin-top: 0; }
+}
+
+/* ivory gold: the ring mark, the nav hairline and the headings footer rule */
+header.nav { border-bottom-color: var(--brand-gold); }
+.footer__legal { border-top-color: var(--brand-gold); }
+
+@media (min-width: 1024px) { .cards-3 > .card .frame { --ratio: 118%; } }
+
+/* very small phones: a section grows with what it holds instead of overlapping the next */
+@media (max-width: 359px) {
+  html body main#top > section.section { height: auto; min-height: 100svh; }
+  html body main#top > section.section > .wrap { height: auto; }
+  html body main#top .grid.fill { display: flex; flex-direction: column; flex: none; height: auto; }
+  html body main#top .grid.fill > .frame--fill { flex: none; height: 220px; }
+}
+
+/* phone: tighter service rows so the photograph under them stays clear of the booking bar */
+@media (max-width: 639px) { #offer .rows > li { padding-block: 8px; } #offer .section-head { margin-bottom: 16px; } }
+
+/* footer social links: full 44px tap targets */
+.footer__legal .socials a { width: 44px; height: 44px; }
+
+/* raffle form: four answers a row on a desktop, two on a tablet, one on a phone */
+.form-section .form { gap: var(--s-4); width: 100%; }
+.form-section .field { gap: 4px; align-content: start; }
+.form-section .field textarea { min-height: 80px; }
+@media (min-width: 1024px) { .form-section .form { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #how .rows > li { padding-block: 6px; } #how .section-head { margin-bottom: 16px; } }
+.choices { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-content: start; column-gap: var(--s-5); font-size: var(--t-small); }
+.choices legend { padding: 0; margin-bottom: var(--s-2); font-weight: 500; float: left; width: 100%; }
+.choice { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: var(--t-body); }
+.choice input { width: 20px; height: 20px; flex: none; accent-color: var(--p-action); }
+.choices .field__error { width: 100%; }
+@media (min-width: 1024px) { .form-section .choices { grid-column: span 2; } }
