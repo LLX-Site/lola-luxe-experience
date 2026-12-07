@@ -96,7 +96,7 @@ Only couples who have satisfied all applicable participation and booking require
 ### 23. Private Winner Notification &amp; Confidentiality
 The winning couple will be notified privately via email using the email address provided on their application.
 To preserve the privacy of the winning couple and the exclusivity of their wedding experience, LLX will not publicly announce or disclose the recipient's identity before their wedding has taken place, except where disclosure is required by law.
-Following the wedding, LLX may publicly reveal the winning couple and showcase their wedding experience, subject to the couple's consent and applicable photography and media release agreements.
+Following the wedding, LLX may publicly reveal the winning couple and showcase their wedding experience.
 All other participating couples will receive email confirmation regarding the application of their $1,500 payment toward their 2027 wedding investment.
 ### 24. Service Agreement
 All participating couples must execute an official LLX service agreement outlining the applicable scope of services, payment obligations, design process, cancellation provisions and other contractual requirements.

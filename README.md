@@ -25,8 +25,9 @@ Home, About LLX, Services, Portfolio, Inquiry (button to HoneyBook), The Ultimat
 
 ## Before launch
 
-- Replace the stand-in photographs in `assets/img/` with LLX event photographs and a portrait of Lola,
-  then update `credits-list.html` and rebuild. The Portfolio page is all stand-ins.
+- The home hero (`llx-first-dance-*.jpg`) and the About portrait (`photo-llx-lola-*.jpg`) are Lola's own photographs.
+  Replace the other stand-in photographs in `assets/img/` with LLX event photographs, then update
+  `credits-list.html` and rebuild. The Portfolio page is all stand-ins.
 - Set `INSTAGRAM_URL` and `TIKTOK_URL` in `build.py` to the company profiles.
 - Christmas Gift: set `RAFFLE_FORM_ENDPOINT` in `build.py`, or applications are not received.
   Have an attorney review the paid-entry raffle and the official terms before the campaign opens
