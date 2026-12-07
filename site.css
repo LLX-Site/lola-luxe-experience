@@ -42,7 +42,7 @@ main > .section.ground-sage { background: var(--brand-sage); --muted: #3f4234; }
 header.nav { border-bottom-color: var(--brand-gold); }
 .footer__legal { border-top-color: var(--brand-gold); }
 
-@media (min-width: 1024px) { .cards-3 > .card .frame { --ratio: 118%; } }
+@media (min-width: 1024px) { .cards-3 > .card .frame { --ratio: 100%; } }
 
 /* very small phones: a section grows with what it holds instead of overlapping the next */
 @media (max-width: 359px) {
@@ -70,3 +70,121 @@ header.nav { border-bottom-color: var(--brand-gold); }
 .choice input { width: 20px; height: 20px; flex: none; accent-color: var(--p-action); }
 .choices .field__error { width: 100%; }
 @media (min-width: 1024px) { .form-section .choices { grid-column: span 2; } }
+
+/* ---------- Editorial layer: italic accents, eyebrows, wordmark, gold detail ---------- */
+:root { --brand-bronze: #6b5520; --brand-gold-soft: color-mix(in oklab, var(--brand-gold) 55%, transparent); --ease-out: cubic-bezier(.23, 1, .32, 1); }
+
+/* italic serif accent inside display headings */
+:is(h1, h2, .footer__lede) em { font-family: var(--font-display); font-style: italic; color: var(--p-accent); letter-spacing: -0.005em; }
+.ground-inverse :is(h1, h2) em { color: var(--p-inv-accent); }
+main > .section.ground-sage :is(h1, h2) em { color: #3d4321; }
+
+/* eyebrow: a short gold rule, then small tracked caps */
+p.eyebrow.eyebrow { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4);
+  font: 500 12px/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); max-width: none; }
+.eyebrow::after { content: ""; width: 28px; height: 1px; background: var(--brand-gold); flex: none; }
+.section-head--center .eyebrow { justify-content: center; }
+.section-head--center .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--brand-gold); flex: none; }
+.ground-inverse .eyebrow { color: var(--p-inv-muted); }
+.ground-inverse .eyebrow::after { background: var(--p-inv-accent); }
+
+/* two-line wordmark */
+.nav__logo { gap: 10px; }
+.logo__words { display: inline-flex; align-items: baseline; gap: 8px; line-height: 1; white-space: nowrap; }
+.logo__name { font: 400 24px/1 var(--font-display); letter-spacing: -0.01em; }
+.logo__sub { font: 500 9.5px/1 var(--font-text); letter-spacing: .38em; text-transform: uppercase; color: var(--muted); }
+.footer .logo__name { font-size: 28px; }
+@media (max-width: 639px) { .logo__name { font-size: 21px; } .logo__sub { font-size: 8px; letter-spacing: .28em; } }
+
+/* hero: a quiet facts strip under the buttons */
+.hero-facts { list-style: none; padding: var(--s-5) 0 0; margin: var(--s-7) 0 0; border-top: 1px solid var(--brand-gold-soft);
+  display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); color: var(--muted); }
+.hero-facts li { display: inline-flex; align-items: center; gap: var(--s-5); }
+.hero-facts li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--brand-gold); margin-left: calc(-1 * var(--s-5) / 2 - 2px); margin-right: calc(var(--s-5) / -2 + 2px); }
+@media (max-width: 639px) { .hero-facts { margin-top: var(--s-5); padding-top: var(--s-4); } }
+
+/* a gold hairline set inside the large photographs */
+.hero-visual, .frame--fill { position: relative; }
+.hero-visual::after, .frame--fill::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgb(247 243 232 / .55);
+  border-radius: calc(var(--r-lg) - 8px); pointer-events: none; z-index: 2; }
+
+/* service cards: a numeral and a serif title */
+.cards-3 .card__num { display: block; margin-top: var(--s-5); font: italic 400 18px/1 var(--font-display); color: var(--brand-bronze); }
+.cards-3 .card h3 { margin-top: var(--s-2); font: 400 28px/1.1 var(--font-display); letter-spacing: -0.01em; }
+.cards-3 .card p { color: var(--muted); max-width: 34ch; }
+@media (max-width: 1023px) { .cards-3 .card__num { margin-top: 0; } .cards-3 > .card .frame { grid-row: 1 / 4; } }
+
+/* list rows: serif titles with italic gold numerals */
+.rows { counter-reset: row; }
+.rows > li:not(.rows__aside) { counter-increment: row; position: relative; padding-left: 44px; }
+.rows > li:not(.rows__aside)::before { content: counter(row, decimal-leading-zero); position: absolute; left: 0; top: .55em;
+  font: italic 400 17px/1 var(--font-display); color: var(--brand-bronze); }
+.ground-sage .rows > li:not(.rows__aside)::before { color: #6e5a26; }
+.rows .rows__name { font: 400 23px/1.15 var(--font-display); letter-spacing: -0.005em; }
+.rows > li { border-bottom-color: var(--brand-gold-soft); }
+.rows > li.rows__aside { padding-left: 44px; border-bottom: 0; }
+.rows > li.rows__aside .rows__name { font-style: italic; }
+
+/* closing: a centred statement in place of a full-width bar */
+.close--type { align-items: center; text-align: center; }
+.close--type .section-head { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.close--type h2 { text-align: center; font-size: clamp(40px, 3vw + 20px, 64px); line-height: 1.04; max-width: 18ch; text-wrap: balance; }
+.close--type .section-head p:not(.eyebrow) { color: var(--muted); font-size: var(--t-lead); margin-inline: auto; }
+.close--type .btn-row { justify-content: center; }
+.footer__lede { font: 400 22px/1.3 var(--font-display); }
+
+/* raffle form: a soft ivory panel with underline fields */
+.form-section .form { background: #fbf8f0; border: 1px solid color-mix(in oklab, var(--brand-gold) 30%, transparent);
+  border-radius: var(--r-lg); padding: clamp(24px, 3vw, 44px); box-shadow: 0 1px 0 rgb(42 46 30 / .03), 0 24px 48px -32px rgb(42 46 30 / .25); }
+.form-section .field label, .form-section .choices legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.form-section .field :is(input, textarea) { background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 35%, transparent);
+  border-radius: 0; padding-inline: 0; font-size: 17px; transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.form-section .field textarea { border: 1px solid color-mix(in oklab, var(--p-ink) 25%, transparent); border-radius: var(--r-sm); padding: var(--s-3); }
+.form-section .field :is(input, textarea):focus-visible { outline: none; border-color: var(--brand-gold); box-shadow: 0 1px 0 0 var(--brand-gold); }
+.form-section .field textarea:focus-visible { box-shadow: 0 0 0 1px var(--brand-gold); }
+.form-section .form .btn-row { grid-column: 1 / -1; }
+.choice input { accent-color: var(--p-accent); }
+
+/* nav underline in gold on the current page */
+.nav__link[aria-current="page"] { text-decoration-color: var(--brand-gold); }
+
+/* service lists and notes */
+.svc-copy { display: flex; flex-direction: column; gap: var(--s-5); }
+.svc-list { gap: var(--s-2); font-size: var(--t-body); }
+.svc-list li::before { background: var(--p-accent); }
+#design .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+@media (max-width: 639px) { #design .svc-list { grid-template-columns: 1fr; } }
+.svc-note { padding-top: var(--s-4); border-top: 1px solid var(--brand-gold-soft); color: var(--muted); max-width: 56ch; }
+.svc-note strong { color: var(--p-ink); font-weight: 500; }
+
+/* about: the quote band */
+.belief { display: flex; flex-direction: column; gap: var(--s-5); align-self: center; }
+.belief__quote { font: 400 clamp(32px, 2.4vw + 16px, 54px)/1.08 var(--font-display); letter-spacing: -0.012em; max-width: 22ch; }
+.belief__who { font-size: var(--t-small); letter-spacing: .14em; text-transform: uppercase; color: var(--p-inv-accent); }
+.belief__line { color: var(--p-inv-muted); max-width: 48ch; }
+
+/* christmas gift: stats, eligibility, acknowledgments */
+.gift-stats { padding-bottom: var(--s-5); border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); }
+.gift-stats dt { font-size: var(--t-small); color: var(--muted); }
+.gift-stats .t-stat { color: #2f3419; }
+.elig-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-8); max-width: 1080px; }
+.ground-inverse .elig-list li::before { background: var(--p-inv-accent); }
+@media (max-width: 767px) { .elig-list { grid-template-columns: 1fr; gap: var(--s-3); } }
+.elig-note { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgb(217 196 143 / .35); color: var(--p-inv-muted); max-width: 80ch; }
+.elig-note a { color: var(--p-inv-ink); }
+.form-section .field select { background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 35%, transparent); border-radius: 0; padding-inline: 0; font-size: 17px; min-height: 44px; }
+.acks { border: 0; padding: var(--s-4) 0 0; margin: 0; display: grid; gap: var(--s-2); border-top: 1px solid var(--brand-gold-soft); }
+.acks legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s-3); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.ack { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; min-height: 32px; font-size: var(--t-small); line-height: 1.5; cursor: pointer; }
+.ack input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--p-accent); }
+
+/* terms page */
+.terms__body { max-width: 72ch; }
+.terms__body h2 { font: 400 26px/1.2 var(--font-display); margin: var(--s-7) 0 var(--s-3); }
+.terms__body p { margin: 0 0 var(--s-3); color: var(--muted); }
+.terms__body ul { margin: 0 0 var(--s-3); padding-left: 1.2em; color: var(--muted); }
+.terms__body li { margin-bottom: var(--s-1); }
+
+/* headings never break words with hyphens */
+h1, h2, h3, .belief__quote { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+#apply { padding-bottom: var(--s-9); }

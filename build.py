@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the five site pages. Edit this file, then run: python3 build.py"""
+"""Writes the site pages from Lola's website copy. Edit this file, then run: python3 build.py"""
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 
-# TEMPORARY: replace with the Lola Luxe Experience HoneyBook inquiry link, then rebuild.
-HONEYBOOK_URL = "https://www.honeybook.com/"
+# The HoneyBook inquiry form (from Lola's website doc).
+HONEYBOOK_URL = "https://www.honeybook.com/widget/lola_lux_experience_llc_191881/cf_id/60db9cbbea2d043cbace2011"
 
 # TEMPORARY: replace with the company's profile links, then rebuild.
 INSTAGRAM_URL = "https://www.instagram.com/"
@@ -14,14 +14,15 @@ TIKTOK_URL = "https://www.tiktok.com/"
 IG_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>'
 TIKTOK_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1.084 -0.481 21.823 25.033" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'
 
-# TEMPORARY: the address that receives raffle entries (a form service such as Formspree).
+# TEMPORARY: the address that receives Christmas Gift applications (a form service such as Formspree).
 # While this is empty the form tells visitors that nothing was sent.
 RAFFLE_FORM_ENDPOINT = ""
 
-NAME = "Lola Luxe Experience"
-ACTION = "Book a consultation"
-NAV = [("about.html", "About"), ("services.html", "Services"),
-       ("gallery.html", "Gallery"), ("inquire.html", "Inquire"), ("raffle.html", "Raffle")]
+NAME = "Lola Lux Experience"
+LEGAL = "Lola Lux Experience LLC"
+ACTION = "Begin your experience"
+NAV = [("about.html", "About LLX"), ("services.html", "Services"), ("portfolio.html", "Portfolio"),
+       ("inquiry.html", "Inquiry"), ("christmas-gift.html", "Christmas Gift")]
 
 # Stand-in photographs (see assets/img/credits.json). id: (width, height, largest file, alt)
 PHOTOS = {
@@ -59,12 +60,19 @@ ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path clas
          '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
 
 
-def button(kind="primary", label=ACTION, href=HONEYBOOK_URL, more=""):
+def button(kind="primary", label=ACTION, href="inquiry.html", more=""):
     arrow = ARROW if kind.startswith("primary") else ""
     return f'<a class="btn btn--{kind} {more}" href="{href}">{label}{arrow}</a>'
 
 
-LOGO = f'<a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>{NAME}</a>'
+LOGO = ('<a class="nav__logo" href="index.html" aria-label="Lola Lux Experience, home">'
+        '<span class="mark" data-mark="ring" aria-hidden="true"></span>'
+        '<span class="logo__words"><span class="logo__name">Lola Lux</span><span class="logo__sub">Experience</span></span></a>')
+
+
+def head(hid, eyebrow, title, sub="", klass="section-head"):
+    line = f"<p>{sub}</p>" if sub else ""
+    return f'<div class="{klass}"><p class="eyebrow">{eyebrow}</p><h2 id="{hid}">{title}</h2>{line}</div>'
 
 
 def header(current):
@@ -82,7 +90,8 @@ def header(current):
 </header>'''
 
 
-def hero(title, lead, photo, second):
+def hero(title, lead, photo, second, facts=()):
+    strip = ("<ul class=\"hero-facts\">" + "".join(f"<li>{f}</li>" for f in facts) + "</ul>") if facts else ""
     return f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text grid hero-split">
@@ -90,6 +99,7 @@ def hero(title, lead, photo, second):
         <h1 id="hero-h">{title}</h1>
         <p class="t-lead">{lead}</p>
         <div class="btn-row">{button()}{button("secondary", second[1], second[0])}</div>
+        {strip}
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">
         {img(photo, "(max-width: 639px) 190vw, 80vw", eager=True)}
@@ -99,17 +109,17 @@ def hero(title, lead, photo, second):
 </section>'''
 
 
-def footer(title, line, photo=None):
+def footer(title, line, photo=None, href="inquiry.html"):
     if photo:
         close = f'''<div class="closing__cta close--photo">
-      <div class="section-head--split"><div><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button()}</div>
+      <div class="section-head--split"><div><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button(href=href)}</div>
       <div class="close__media">{img(photo, "(max-width: 639px) 190vw, 100vw", cls="")}</div>
     </div>'''
         klass = "footer closing"
     else:
         close = f'''<div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">{title}</h2><p>{line}</p></div>
-      {button("primary", more="btn--xl btn--wide")}
+      <div class="section-head section-head--center"><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p>{line}</p></div>
+      <div class="btn-row">{button("primary", href=href, more="btn--xl")}</div>
     </div>'''
         klass = "footer closing"
     return f'''<footer class="{klass}" id="contact" aria-labelledby="close-h">
@@ -117,12 +127,12 @@ def footer(title, line, photo=None):
     {close}
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4">{LOGO}<p class="footer__lede">Event planning and production.</p></div>
-        <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>See more</h3><ul><li><a href="gallery.html">Gallery</a></li><li><a href="inquire.html">Inquire</a></li></ul></div>
+        <div class="span-6 stack-4">{LOGO}<p class="footer__lede">Extraordinary by design. <em>Unforgettable by experience.</em></p></div>
+        <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="about.html">About LLX</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>See more</h3><ul><li><a href="inquiry.html">Inquiry</a></li><li><a href="christmas-gift.html">The Ultimate Christmas Gift</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 {NAME}</span>
+        <span>&copy; 2026 {LEGAL}</span>
         <div class="socials"><a href="{INSTAGRAM_URL}" aria-label="Instagram">{IG_ICON}</a><a href="{TIKTOK_URL}" aria-label="TikTok">{TIKTOK_ICON}</a></div>
         <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
       </div>
@@ -154,7 +164,7 @@ def page(filename, title, description, body, foot, moment=False, bar=None):
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -179,227 +189,358 @@ def page(filename, title, description, body, foot, moment=False, bar=None):
 
 
 # ---------- Home ----------
-def card(href, photo, name, line):
+def card(href, photo, name, line, num):
     return f'''<a class="card card--open span-4" href="{href}">
   <div class="frame frame--photo frame--portrait">{img(photo, "(max-width: 639px) 100vw, 33vw")}</div>
-  <h3>{name}</h3><p>{line}</p>
+  <span class="card__num">{num}</span><h3>{name}</h3><p>{line}</p>
 </a>'''
 
 
-home = hero("Event planning and production company",
-            "4 services, from event design to day-of coordination. Each event starts with one consultation about your date and occasion.",
-            "table", ("gallery.html", "See the gallery"))
+home = hero("Extraordinary by design. <em>Unforgettable by experience.</em>",
+            "Lola Lux Experience is a luxury event design and floral artistry studio, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.",
+            "table", ("portfolio.html", "See the portfolio"), ("Founded 2019", "Floral artistry", "Full event design"))
 home += f'''
 <section class="section" id="services" aria-labelledby="services-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="services-h">Planning, design and production services</h2></div>
+    {head("services-h", "The experiences", "Florals, full event design <em>and a Christmas gift</em>")}
     <div class="grid cards-3">
-      {card("services.html", "dining", "Event design", "Colors, florals, tables and lighting, drawn together before anything is ordered.")}
-      {card("services.html", "cake", "Planning", "Budget, timeline and vendors kept in one plan that you can read.")}
-      {card("services.html", "stage", "Production", "Setup, staging and lighting, then a run of show on the day.")}
+      {card("services.html#floral", "dining", "Floral Design &amp; Artistry", "Fresh and silk arrangements, sculptural compositions and large-scale floral installations.", "01")}
+      {card("services.html#design", "hall", "Full Event Design", "Creative direction, floor plans, fabrication, draping and lighting for your whole event.", "02")}
+      {card("christmas-gift.html", "hands", "The Ultimate Christmas Gift", "For 2027 couples: one wedding design experience valued at $30,000.", "03")}
     </div>
   </div>
 </section>
 <section class="section" id="process" data-moment="photo-chapters" aria-labelledby="process-h">
   <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="process-h">From consultation to event day</h2><p>Three steps, in the order they happen.</p></div>
+    <div class="mo-ph__head"><p class="eyebrow">From concept to extraordinary</p><h2 id="process-h">How a full design <em>comes together</em></h2><p>Three stages, from first inspiration to the final transformation.</p></div>
     <ol class="mo-ph__list">
       <li class="mo-ph__ch"><figure class="mo-ph__pic">{img("dessert", "(max-width: 639px) 240vw, 100vw", cls="")}</figure>
-        <h3>Meet for a consultation</h3><p>You describe the occasion, guest count, date and budget. We ask what matters most.</p></li>
+        <h3>Creative direction</h3><p>Mood boards and design presentations set the color palette and aesthetic of your event.</p></li>
       <li class="mo-ph__ch"><figure class="mo-ph__pic">{img("altar", "(max-width: 639px) 240vw, 100vw", cls="")}</figure>
-        <h3>Approve the design</h3><p>You see the colors, layout and vendors before they are booked.</p></li>
-      <li class="mo-ph__ch"><figure class="mo-ph__pic">{img("hall", "(max-width: 639px) 240vw, 100vw", cls="")}</figure>
-        <h3>Arrive to a finished room</h3><p>We handle setup, timing and vendors so you can be with your guests.</p></li>
+        <h3>Floor plans and renderings</h3><p>Spatial design and event renderings show the room before anything is built.</p></li>
+      <li class="mo-ph__ch"><figure class="mo-ph__pic">{img("terrace", "(max-width: 639px) 240vw, 100vw", cls="")}</figure>
+        <h3>Installation and styling</h3><p>Florals, fabrication, draping and lighting are installed, styled and broken down for you.</p></li>
     </ol>
   </div>
 </section>'''
-page("index.html", f"{NAME}: event planning and production",
-     "Lola Luxe Experience plans, designs and produces events, starting with one consultation.",
-     home, footer("Plan your event with us", "Start with a consultation about your date and occasion.", "terrace"), moment=True)
+page("index.html", f"{NAME}: luxury event design and floral artistry",
+     "Lola Lux Experience designs luxury events and floral experiences. Extraordinary by design, unforgettable by experience.",
+     home, footer("Our vision. Our artistry. <em>Endless possibilities.</em>", "Together, let&rsquo;s create something extraordinary.", "lights"), moment=True)
 
-# ---------- About ----------
-about = hero("About our event production company",
-             "Lola Luxe Experience plans and produces events through 4 services, from design to the day itself.",
-             "garden", ("services.html", "See our services"))
+# ---------- About LLX ----------
+about = hero("Meet Lola, <em>the designer</em>",
+             "Elizabeth &ldquo;Lola&rdquo; Adeigbe is the founder and creative director of Lola Lux Experience, the event design studio she founded in 2019.",
+             "garden", ("services.html", "See the services"), ("Founder &amp; Creative Director", "Founded 2019", "Washington, DC metro"))
 about += f'''
-<section class="section ground-sage" id="approach" aria-labelledby="approach-h">
+<section class="section ground-sage" id="story" aria-labelledby="story-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="approach-h">How we run your event</h2></div>
+    {head("story-h", "Her story", "A passion for <em>transforming spaces</em>")}
     <div class="grid grid--top fill">
       <ul class="rows span-6">
-        <li><span class="rows__name">One written plan</span><p>Timeline, vendors and budget sit in one place, updated as choices are made.</p></li>
-        <li><span class="rows__name">Design you approve</span><p>Colors, florals and layout are agreed with you before anything is ordered.</p></li>
-        <li><span class="rows__name">A lead on the day</span><p>Vendors and setup report to us, so questions do not land on you or your guests.</p></li>
+        <li><span class="rows__name">Where it began</span><p>Born and raised in the Washington, DC metropolitan area, Lola found her passion for design and event production in college.</p></li>
+        <li><span class="rows__name">Lola Lux Experience</span><p>After years of building her craft, she founded the studio in 2019 to redefine the art of celebration.</p></li>
+        <li><span class="rows__name">Her signature</span><p>Refined elegance, bold creativity and intentional details, so every project is distinctive and deeply personal.</p></li>
+        <li><span class="rows__name">Every scale</span><p>From intimate celebrations to grand-scale productions, the aim is the same: visions turned into extraordinary experiences.</p></li>
       </ul>
-      <div class="frame frame--photo frame--fill span-6 start-7">{img("hands", "(max-width: 639px) 100vw, 50vw")}</div>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("cake", "(max-width: 639px) 100vw, 50vw")}</div>
+    </div>
+  </div>
+</section>
+<section class="section ground-inverse" id="belief" aria-labelledby="belief-h">
+  <div class="wrap">
+    <div class="grid grid--top fill">
+      <div class="span-6 belief">
+        <p class="eyebrow">In her words</p>
+        <h2 id="belief-h" class="belief__quote">&ldquo;I don&rsquo;t just design celebrations. I create experiences that are meant to be <em>felt, experienced and remembered.</em>&rdquo;</h2>
+        <p class="belief__who">Lola Adeigbe, Founder &amp; Creative Director</p>
+        <p class="belief__line">Exceptional design goes beyond what meets the eye: it is how a space makes you feel, the emotions it evokes and the memories it leaves behind.</p>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("lights", "(max-width: 639px) 100vw, 50vw")}</div>
     </div>
   </div>
 </section>'''
-page("about.html", f"About {NAME}",
-     "How Lola Luxe Experience plans and runs events, from consultation to event day.",
-     about, footer("Tell us about your occasion", "A consultation is where every event starts."))
+page("about.html", f"About LLX: {NAME}",
+     "Meet Elizabeth “Lola” Adeigbe, founder and creative director of Lola Lux Experience.",
+     about, footer("Begin <em>your experience</em>", "Tell us about the celebration you envision."))
 
 # ---------- Services ----------
-SERVICES = [
-    ("design", "dining", "Event design", "A color palette, floral direction, table styling and lighting plan."),
-    ("planning", "banquet", "Full planning", "Venue and vendor search, budget, timeline and guest layout."),
-    ("coordination", "chairs", "Day-of coordination", "We take over your plan, confirm vendors and run the schedule."),
-    ("production", "stage", "Production", "Staging, lighting, rentals, setup and breakdown."),
-]
-rows = "".join(
-    f'<li data-peek-to="{k}" tabindex="0"><span class="rows__name">{n}</span><p>{d}</p></li>'
-    for k, _, n, d in SERVICES)
-peeks = "".join(
-    img(p, "(max-width: 639px) 100vw, 50vw", extra=f'data-peek-for="{k}"' + ("" if i == 0 else " hidden"))
-    for i, (k, p, _, _) in enumerate(SERVICES))
-services = hero("Event planning and production services",
-                "Choose from 4 services: design, full planning, day-of coordination or production.",
-                "cake", ("#offer", "Compare the services"))
+def checks(items):
+    return '<ul class="checks svc-list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+FLORAL = ["Bespoke fresh and luxury silk floral arrangements", "Sculptural floral compositions",
+          "Large-scale floral installations", "Suspended floral designs", "Floral arches and statement pieces",
+          "Luxury centerpieces and tablescape florals", "Immersive floral environments"]
+DESIGN = ["Creative direction and conceptual development", "Custom color palettes and aesthetic development",
+          "Mood boards and design presentations", "Floor plans and spatial design", "Event design renderings",
+          "Floral design and tablescape styling", "Custom fabrication and statement installations",
+          "Ceiling and wall draping", "Event lighting and production", "Furniture and specialty rental curation",
+          "Installation, styling and breakdown"]
+
+services = hero("Luxury event design <em>and floral artistry</em>",
+                "Two services: Floral Design &amp; Artistry, and Full Event Design &amp; Conceptualization.",
+                "cake", ("#floral", "Compare the services"), ("Florals only", "Full event design"))
 services += f'''
-<section class="section" id="offer" aria-labelledby="offer-h">
+<section class="section" id="floral" aria-labelledby="floral-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="offer-h">Four event services</h2><p>Pricing is on request, after we know your date and scope.</p></div>
-    <div class="grid grid--top fill" data-peek>
-      <ul class="rows span-6" data-assumed>{rows}</ul>
-      <div class="frame frame--photo frame--fill span-6 start-7">{peeks}</div>
+    {head("floral-h", "Floral Design &amp; Artistry", "The art of <em>extraordinary florals</em>",
+          "Color, texture, movement and dimension, composed into florals that transform a space. From refined compositions to dramatic sculptural installations.")}
+    <div class="grid grid--top fill">
+      <div class="span-6 svc-copy">
+        {checks(FLORAL)}
+        <p class="svc-note"><strong>Florals only.</strong> For clients, event planners and designers who want a dedicated floral design partner without full event design services.</p>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("garden", "(max-width: 639px) 100vw, 50vw")}</div>
+    </div>
+  </div>
+</section>
+<section class="section ground-sage" id="design" aria-labelledby="design-h">
+  <div class="wrap">
+    {head("design-h", "Full Event Design &amp; Conceptualization", "From concept <em>to extraordinary</em>",
+          "Our signature full service: the creative direction, design and visual execution of your entire event, in one cohesive and immersive environment.")}
+    <div class="grid grid--top fill">
+      <div class="span-7 svc-copy">{checks(DESIGN)}</div>
+      <div class="frame frame--photo frame--fill span-5 start-8">{img("hall", "(max-width: 639px) 100vw, 40vw")}</div>
+    </div>
+  </div>
+</section>
+<section class="section" id="investment" aria-labelledby="investment-h">
+  <div class="wrap">
+    {head("investment-h", "Full event design", "The <em>investment</em>")}
+    <div class="grid grid--top fill">
+      <ul class="rows span-6">
+        <li><span class="rows__name">The creative design fee</span><p>Covers the conceptual development, creative direction and design planning of your event.</p></li>
+        <li><span class="rows__name">Quoted to your design</span><p>Florals, production, custom fabrication, rentals and installation are quoted individually from the approved design.</p></li>
+        <li><span class="rows__name">For full-service clients</span><p>Production, fabrication and rentals are offered only with full event design, never on their own.</p></li>
+      </ul>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("banquet", "(max-width: 639px) 100vw, 50vw")}</div>
     </div>
   </div>
 </section>'''
 page("services.html", f"Services: {NAME}",
-     "Event design, full planning, day-of coordination and production, with pricing on request.",
-     services, footer("Ask for your event quote", "Pricing follows a consultation about date and scope."))
+     "Floral Design & Artistry, and Full Event Design & Conceptualization, by Lola Lux Experience.",
+     services, footer("Begin <em>your experience</em>", "Tell us whether you envision florals or a full transformation."))
 
 
-# ---------- Gallery ----------
+# ---------- Portfolio ----------
 def tiles(keys):
     return "".join(
         f'<figure class="span-4">{img(k, "(max-width: 639px) 100vw, 50vw", cls="")}</figure>'
         for k in keys)
 
 
-gallery = hero("Event design and table gallery",
-               "12 photographs of tables, ceremonies, desserts and lighting to point at in your consultation.",
-               "terrace", ("#settings", "See the settings"))
-gallery += f'''
+portfolio = hero("A portfolio of <em>event design and florals</em>",
+                 "Tablescapes, ceremony settings, florals and lighting from celebrations large and small.",
+                 "terrace", ("#settings", "See the settings"))
+portfolio += f'''
+<!-- CLIENT FILES: replace these stand-in photographs with Lola Lux Experience event photographs. -->
 <section class="section" id="settings" aria-labelledby="settings-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="settings-h">Event photos of tables and ceremonies</h2></div>
+    {head("settings-h", "Tables and ceremonies", "Tablescapes <em>and ceremony settings</em>")}
     <div class="grid wall fill">{tiles(["dining", "altar", "hall", "banquet", "chairs", "table"])}</div>
   </div>
 </section>
 <section class="section ground-inverse" id="details" aria-labelledby="details-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="details-h">Event photos of cakes and lighting</h2></div>
+    {head("details-h", "Florals and lighting", "Florals, desserts <em>and lighting</em>")}
     <div class="grid wall fill">{tiles(["cake", "dessert", "garden", "lights", "stage", "hands"])}</div>
   </div>
 </section>'''
-page("gallery.html", f"Gallery: {NAME}",
-     "Photographs of tables, ceremony settings, dessert displays and event lighting.",
-     gallery, footer("Plan a setting of your own", "Bring the pictures you like to the consultation."))
+page("portfolio.html", f"Portfolio: {NAME}",
+     "Tablescapes, ceremony settings, florals and lighting designed by Lola Lux Experience.",
+     portfolio, footer("Imagine <em>your celebration</em>", "Bring the pictures you love to your inquiry."))
 
-# ---------- Inquire ----------
-inquire = hero("Book an event consultation",
-               "The inquiry form opens in HoneyBook. 4 details help: date, guest count, budget and pictures.",
-               "hall", ("#prepare", "See what to bring"))
-inquire += f'''
-<section class="section ground-sage" id="prepare" aria-labelledby="prepare-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="prepare-h">Details to bring to your consultation</h2></div>
-    <div class="grid grid--top fill">
-      <ul class="rows span-6">
-        <li><span class="rows__name">Date and place</span><p>Your date or season, and the venue if you have one.</p></li>
-        <li><span class="rows__name">Guest count</span><p>A best guess is enough to start.</p></li>
-        <li><span class="rows__name">Budget range</span><p>It shapes which vendors and designs we suggest.</p></li>
-        <li><span class="rows__name">Pictures you like</span><p>A few images of colors, tables or rooms.</p></li>
-      </ul>
-      <div class="frame frame--photo frame--fill span-6 start-7">{img("lights", "(max-width: 639px) 100vw, 50vw")}</div>
-    </div>
-  </div>
-</section>'''
-page("inquire.html", f"Inquire: {NAME}",
-     "Send an inquiry to Lola Luxe Experience through HoneyBook and set up a consultation.",
-     inquire, footer("Send your event inquiry", "The form opens in HoneyBook."))
-
-# ---------- Christmas raffle for 2027 couples ----------
-def field(name, label, error="", kind="text", required=True, auto="off", extra=""):
-    req = "required" if required else ""
-    err = f'aria-describedby="r-{name}-err"' if required else ""
-    line = f'<p class="field__error" id="r-{name}-err" hidden>{error}</p>' if required else ""
-    return (f'<div class="field"><label for="r-{name}">{label}</label>'
-            f'<input id="r-{name}" name="{name}" type="{kind}" autocomplete="{auto}" {extra} {req} {err}>{line}</div>')
-
-
-def yes_no(name, question):
-    options = "".join(
-        f'<label class="choice"><input type="radio" name="{name}" value="{v}" required aria-describedby="r-{name}-err"> {v}</label>'
-        for v in ("Yes", "No"))
-    return (f'<fieldset class="choices"><legend>{question}</legend>{options}'
-            f'<p class="field__error" id="r-{name}-err" hidden>Choose yes or no.</p></fieldset>')
-
-
-ENDPOINT = RAFFLE_FORM_ENDPOINT or "/raffle-entries"
-FAILED = ("Not sent. Your answers are still here; try again." if RAFFLE_FORM_ENDPOINT
-          else "The form is not open yet, so nothing was sent.")
-
-raffle_form = (
-    f'<form class="form" action="{ENDPOINT}" method="post" data-endpoint="{ENDPOINT}" '
-    'data-sent="Your raffle form is in. Lola will review it and send your HoneyBook quote." '
-    f'data-failed="{FAILED}" data-fix="Check the marked answers." novalidate>'
-    + field("your_name", "Your full name", "Write your first and last name.", auto="name")
-    + field("partner_name", "Your partner's full name", "Write your partner's first and last name.")
-    + field("email", "Email", "Write an email address with an @.", kind="email", auto="email")
-    + field("phone", "Phone number", "Write a number we can reach you on.", kind="tel", auto="tel")
-    + field("wedding_date", "Wedding date in 2027", "Choose a date in 2027.", kind="date",
-            extra='min="2027-01-01" max="2027-12-31"')
-    + field("location", "Wedding location (city and state)", "Write the city and state.")
-    + field("guest_count", "Estimated guest count", "Write the number of guests.", kind="number",
-            extra='min="1" inputmode="numeric"')
-    + field("venue_name", "Venue name, if you have one", required=False)
-    + yes_no("venue_booked", "Is your venue booked?")
-    + yes_no("wedding_planner", "Do you have a wedding planner?")
-    + '<div class="field field--full"><label for="r-notes">Anything else we should know? (optional)</label>'
-      '<textarea id="r-notes" name="notes"></textarea></div>'
-    + f'<div class="btn-row"><button class="btn btn--primary" type="submit">Send our raffle form{ARROW}</button></div>'
-      '<p class="form__status" role="status" data-form-status></p>'
-      '<p class="t-small muted field--full">Sending the form is free and does not enter you yet.</p></form>')
-
-fill = button("primary", "Fill out the form", "#enter")
-raffle = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+# ---------- Inquiry ----------
+inquiry = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text grid hero-split">
       <div class="hero-copy span-5">
-        <h1 id="hero-h">Event planning raffle for 2027 weddings</h1>
-        <p class="t-lead">A Christmas raffle for couples marrying in 2027. The winners get their wedding setup free. Entry takes a paid ticket.</p>
-        <div class="btn-row">{fill}{button("secondary", "See how it works", "#how")}</div>
+        <h1 id="hero-h">Our vision. Our artistry. <em>Endless possibilities.</em></h1>
+        <p class="t-lead">Whether you envision a complete spatial transformation or a distinctive floral experience, we invite you to discover the artistry of Lola Lux Experience.</p>
+        <div class="btn-row">{button(href=HONEYBOOK_URL)}{button("secondary", "Compare the services", "services.html")}</div>
+        <ul class="hero-facts"><li>The inquiry form opens in HoneyBook</li></ul>
+      </div>
+      <div class="hero-visual frame frame--photo span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 80vw", eager=True)}</div>
+    </div>
+  </div>
+</section>
+<section class="section ground-sage" id="choose" aria-labelledby="choose-h">
+  <div class="wrap">
+    {head("choose-h", "Choose your experience", "Which experience <em>fits your vision</em>")}
+    <div class="grid grid--top fill">
+      <ul class="rows span-6">
+        <li><span class="rows__name">Floral Design &amp; Artistry</span><p>A dedicated floral design partner, for clients, planners and designers.</p></li>
+        <li><span class="rows__name">Full Event Design &amp; Conceptualization</span><p>Creative direction, design and visual execution of your entire event.</p></li>
+        <li><span class="rows__name">The Ultimate Christmas Gift</span><p>For couples marrying in 2027. <a href="christmas-gift.html">Apply by December 25, 2026</a>.</p></li>
+      </ul>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("dining", "(max-width: 639px) 100vw, 50vw")}</div>
+    </div>
+  </div>
+</section>'''
+page("inquiry.html", f"Inquiry: {NAME}",
+     "Begin your experience with Lola Lux Experience: send an inquiry through HoneyBook.",
+     inquiry, footer("Together, let&rsquo;s create <em>something extraordinary</em>", "The inquiry form opens in HoneyBook.", href=HONEYBOOK_URL),
+     bar=button(href=HONEYBOOK_URL))
+
+# ---------- The Ultimate Christmas Gift ----------
+def field(name, label, error="", kind="text", required=True, auto="off", extra="", full=False):
+    req = "required" if required else ""
+    err = f'aria-describedby="r-{name}-err"' if required else ""
+    line = f'<p class="field__error" id="r-{name}-err" hidden>{error}</p>' if required else ""
+    klass = "field field--full" if full else "field"
+    return (f'<div class="{klass}"><label for="r-{name}">{label}</label>'
+            f'<input id="r-{name}" name="{name}" type="{kind}" autocomplete="{auto}" {extra} {req} {err}>{line}</div>')
+
+
+INVESTMENT = ["$10,000&ndash;$14,999", "$15,000&ndash;$19,999", "$20,000&ndash;$29,999", "$30,000&ndash;$39,999", "$40,000+"]
+ACKS = [
+    "I confirm that my wedding meets the campaign&rsquo;s eligibility requirements.",
+    "I understand that the minimum wedding design investment is $10,000.",
+    "I understand that my $1,500 invoice must be paid within 24 hours of receipt and no later than December 25, 2026.",
+    "I understand that if I am not selected for the grand gift, my full $1,500 payment will be applied toward my contracted 2027 wedding investment.",
+    "I understand that the $30,000 grand gift is inclusive of the winning couple&rsquo;s $1,500 payment.",
+    "I understand that raffle ticket purchases are final sale, non-refundable and non-transferable, subject to applicable law.",
+    'I have read and agree to the <a href="christmas-gift-terms.html">official rules, eligibility requirements and terms and conditions</a>.',
+]
+ELIGIBILITY = [
+    "Your wedding takes place in 2027, excluding January, February, March and August 2027.",
+    "Your wedding takes place in Washington, DC, Maryland, Virginia or Delaware.",
+    "You have a confirmed wedding date and contracted wedding venue when you apply.",
+    "You have a professional wedding planner or coordinator.",
+    "Your wedding date is available on the Lola Lux Experience calendar.",
+    "You are seeking full-service wedding design and conceptualization.",
+    "You are prepared to meet the minimum wedding design investment of $10,000.",
+    "You complete the official application and receive approval.",
+    "You pay your $1,500 invoice within 24 hours of receiving it.",
+    "All payments and booking documents are complete by December 25, 2026.",
+]
+
+ENDPOINT = RAFFLE_FORM_ENDPOINT or "/christmas-gift-applications"
+FAILED = ("Not sent. Your answers are still here; try again." if RAFFLE_FORM_ENDPOINT
+          else "The application is not open yet, so nothing was sent.")
+SENT = ("Your application has been received! Thank you for applying for The Ultimate Christmas Gift. "
+        "Our team will review it and contact you about eligibility and next steps. Please watch your email closely: "
+        "approved couples have 24 hours to complete their participation payment. The LLX Collective")
+
+options = "".join(f'<option value="{o.replace("&ndash;", "-")}">{o}</option>' for o in INVESTMENT)
+acks = "".join(
+    f'<label class="ack"><input type="checkbox" name="ack_{i}" value="yes" required aria-describedby="r-acks-err"><span>{a}</span></label>'
+    for i, a in enumerate(ACKS, 1))
+gift_form = (
+    f'<form class="form" action="{ENDPOINT}" method="post" data-endpoint="{ENDPOINT}" '
+    f'data-sent="{SENT}" data-failed="{FAILED}" data-fix="Check the marked answers." novalidate>'
+    + field("your_name", "Your full name", "Write your first and last name.", auto="name")
+    + field("partner_name", "Your partner&rsquo;s full name", "Write your partner&rsquo;s first and last name.")
+    + field("email", "Email", "Write an email address with an @.", kind="email", auto="email")
+    + field("phone", "Phone number", "Write a number we can reach you on.", kind="tel", auto="tel")
+    + field("wedding_date", "Wedding date (April to December 2027, not August)", "Choose an eligible 2027 date.", kind="date",
+            extra='min="2027-04-01" max="2027-12-31"')
+    + field("venue_name", "Wedding venue name", "Write your venue&rsquo;s name.")
+    + field("venue_address", "Wedding venue address", "Write the venue&rsquo;s address.", auto="street-address")
+    + field("guest_count", "Anticipated guest count", "Write the number of guests.", kind="number",
+            extra='min="1" inputmode="numeric"')
+    + field("planner", "Wedding planner or coordinator (name and company)", "Write your planner or coordinator.", full=True)
+    + '<div class="field field--full"><label for="r-investment">Anticipated wedding design and d&eacute;cor investment</label>'
+      f'<select id="r-investment" name="investment" required aria-describedby="r-investment-err"><option value="">Choose a range</option>{options}</select>'
+      '<p class="field__error" id="r-investment-err" hidden>Choose a range.</p></div>'
+    + '<div class="field field--full"><label for="r-vision">Briefly describe your wedding vision</label>'
+      '<textarea id="r-vision" name="vision"></textarea></div>'
+    + f'<fieldset class="acks field--full"><legend>Required acknowledgments</legend>{acks}'
+      '<p class="field__error" id="r-acks-err" hidden>Check each acknowledgment to apply.</p></fieldset>'
+    + f'<div class="btn-row"><button class="btn btn--primary" type="submit">Send our application{ARROW}</button></div>'
+      '<p class="form__status" role="status" data-form-status></p></form>')
+
+apply = button("primary", "Apply for the experience", "#apply")
+gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero-split">
+      <div class="hero-copy span-5">
+        <h1 id="hero-h">An extraordinary gift. <em>An unforgettable beginning.</em></h1>
+        <p class="t-lead">The Ultimate Christmas Gift invites 15 couples marrying in 2027 to secure their wedding with Lola Lux Experience. One couple receives a wedding design and production experience valued at $30,000.</p>
+        <div class="btn-row">{apply}{button("secondary", "See how it works", "#how")}</div>
+        <ul class="hero-facts"><li>15 couples</li><li>$30,000 grand gift</li><li>Closes December 25, 2026</li></ul>
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">{img("hands", "(max-width: 639px) 190vw, 80vw", eager=True)}</div>
     </div>
   </div>
 </section>
-<section class="section ground-sage" id="how" aria-labelledby="how-h">
+<section class="section ground-sage" id="value" aria-labelledby="value-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="how-h">Event raffle steps</h2></div>
+    {head("value-h", "Every couple receives value", "An investment <em>in your forever</em>")}
+    <div class="grid grid--top fill">
+      <div class="span-6 svc-copy">
+        <dl class="stats gift-stats">
+          <div><dt>Grand gift value</dt><dd class="t-stat">$30,000</dd></div>
+          <div><dt>Applied to your wedding</dt><dd class="t-stat">$1,500</dd></div>
+          <div><dt>Couples invited</dt><dd class="t-stat">15</dd></div>
+        </dl>
+        <p>Couples not selected for the grand gift have their entire $1,500 payment applied toward their contracted 2027 wedding investment. It is not an additional fee: it is an investment toward your celebration.</p>
+        <p class="svc-note">A minimum wedding design investment of $10,000 applies.</p>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">{img("garden", "(max-width: 639px) 100vw, 50vw")}</div>
+    </div>
+  </div>
+</section>
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    {head("how-h", "How it works", "Five steps. <em>One extraordinary gift.</em>")}
     <div class="grid grid--top fill">
       <ul class="rows span-6">
-        <li><span class="rows__name">1. Fill out the form</span><p>Tell us when and where you are getting married.</p></li>
-        <li><span class="rows__name">2. Lola reviews it</span><p>Each form is approved before a ticket is offered.</p></li>
-        <li><span class="rows__name">3. Get your HoneyBook quote</span><p>Lola sends it to approved couples.</p></li>
-        <li><span class="rows__name">4. Pay to enter</span><p>Once you pay, you are in the raffle.</p></li>
-        <li><span class="rows__name">Not drawn?</span><p>What you paid becomes a deposit toward your wedding with us.</p></li>
+        <li><span class="rows__name">Apply for the experience</span><p>Complete the application with your wedding details.</p></li>
+        <li><span class="rows__name">Application review</span><p>We confirm eligibility, date availability and fit with our full-service wedding design.</p></li>
+        <li><span class="rows__name">Receive your invitation</span><p>Approved couples receive an exclusive invitation and a $1,500 raffle invoice.</p></li>
+        <li><span class="rows__name">Secure your wedding</span><p>Pay within 24 hours and finish your booking documents by December 25, 2026.</p></li>
+        <li><span class="rows__name">The grand gift reveal</span><p>One couple is notified privately by email; every other couple is told their $1,500 is applied to their wedding.</p></li>
       </ul>
       <div class="frame frame--photo frame--fill span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 50vw")}</div>
     </div>
   </div>
 </section>
-<section class="section form-section booking-form" style="--hm: 2" id="enter" aria-labelledby="enter-h">
+<section class="section ground-inverse" id="eligibility" aria-labelledby="eligibility-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="enter-h">Event raffle entry form</h2></div>
-    {raffle_form}
+    {head("eligibility-h", "Eligibility requirements", "Is this experience <em>for you?</em>")}
+    <ul class="checks elig-list">{"".join(f"<li>{e}</li>" for e in ELIGIBILITY)}</ul>
+    <p class="elig-note">Limited to 15 approved couples, one entry per couple. Weddings over 200 guests may take part; design and production beyond the grand gift scope is quoted separately. <a href="christmas-gift-terms.html">Read the official terms and conditions</a>.</p>
+  </div>
+</section>
+<section class="section form-section booking-form" style="--h: 2" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    {head("apply-h", "The application", "Apply for <em>the experience</em>", "Sending the application is free; approved couples receive their invoice by email.")}
+    {gift_form}
   </div>
 </section>'''
-page("raffle.html", f"2027 wedding raffle: {NAME}",
-     "A Christmas raffle for couples marrying in 2027: send the form, get approved, pay your HoneyBook quote to enter.",
-     raffle, footer("Ask us about your wedding", "A consultation covers your date, venue and plans."), bar=fill)
+page("christmas-gift.html", f"The Ultimate Christmas Gift: {NAME}",
+     "15 couples marrying in 2027 secure their wedding with Lola Lux Experience; one receives a $30,000 wedding design experience.",
+     gift, footer("Begin <em>your experience</em>", "Questions about your 2027 wedding? Send an inquiry."), bar=apply)
+
+# ---------- Official terms for the Christmas Gift (text lives in christmas-gift-terms.md) ----------
+def md_terms(text):
+    out, items = [], []
+    for raw in text.strip().splitlines():
+        line = raw.strip()
+        if line.startswith("- "):
+            items.append(f"<li>{line[2:]}</li>")
+            continue
+        if items:
+            out.append("<ul>" + "".join(items) + "</ul>"); items = []
+        if line.startswith("### "):
+            out.append(f"<h2>{line[4:]}</h2>")
+        elif line:
+            out.append(f"<p>{line}</p>")
+    if items:
+        out.append("<ul>" + "".join(items) + "</ul>")
+    return "\n".join(out)
+
+
+terms = f'''<section class="section terms" id="terms" aria-labelledby="terms-h" style="height:auto">
+  <div class="wrap" style="height:auto">
+    <div class="section-head"><p class="eyebrow">The Ultimate Christmas Gift</p><h1 id="terms-h">Official terms <em>and conditions</em></h1></div>
+    <div class="terms__body">{md_terms((ROOT / "christmas-gift-terms.md").read_text())}</div>
+  </div>
+</section>'''
+page("christmas-gift-terms.html", f"Official terms, The Ultimate Christmas Gift: {NAME}",
+     "Official rules, eligibility requirements and terms and conditions of The Ultimate Christmas Gift.",
+     terms, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href="christmas-gift.html#apply"))
 
 # ---------- Photograph credits (the list lives in credits-list.html) ----------
 credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" style="height:auto">
@@ -410,5 +551,5 @@ credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" 
 </section>'''
 page("credits.html", f"Photograph credits: {NAME}",
      "Photographers, licences and source pages of the photographs on this website.",
-     credits, footer("Plan your event with us", "Start with a consultation about your date and occasion."))
-print("built 7 pages")
+     credits, footer("Begin <em>your experience</em>", "Tell us about the celebration you envision."))
+print("built 9 pages")
