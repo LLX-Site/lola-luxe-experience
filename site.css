@@ -147,3 +147,44 @@ p.eyebrow.eyebrow { display: flex; align-items: center; gap: var(--s-3); margin:
 
 /* nav underline in gold on the current page */
 .nav__link[aria-current="page"] { text-decoration-color: var(--brand-gold); }
+
+/* service lists and notes */
+.svc-copy { display: flex; flex-direction: column; gap: var(--s-5); }
+.svc-list { gap: var(--s-2); font-size: var(--t-body); }
+.svc-list li::before { background: var(--p-accent); }
+#design .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+@media (max-width: 639px) { #design .svc-list { grid-template-columns: 1fr; } }
+.svc-note { padding-top: var(--s-4); border-top: 1px solid var(--brand-gold-soft); color: var(--muted); max-width: 56ch; }
+.svc-note strong { color: var(--p-ink); font-weight: 500; }
+
+/* about: the quote band */
+.belief { display: flex; flex-direction: column; gap: var(--s-5); align-self: center; }
+.belief__quote { font: 400 clamp(32px, 2.4vw + 16px, 54px)/1.08 var(--font-display); letter-spacing: -0.012em; max-width: 22ch; }
+.belief__who { font-size: var(--t-small); letter-spacing: .14em; text-transform: uppercase; color: var(--p-inv-accent); }
+.belief__line { color: var(--p-inv-muted); max-width: 48ch; }
+
+/* christmas gift: stats, eligibility, acknowledgments */
+.gift-stats { padding-bottom: var(--s-5); border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); }
+.gift-stats dt { font-size: var(--t-small); color: var(--muted); }
+.gift-stats .t-stat { color: #2f3419; }
+.elig-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-8); max-width: 1080px; }
+.ground-inverse .elig-list li::before { background: var(--p-inv-accent); }
+@media (max-width: 767px) { .elig-list { grid-template-columns: 1fr; gap: var(--s-3); } }
+.elig-note { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgb(217 196 143 / .35); color: var(--p-inv-muted); max-width: 80ch; }
+.elig-note a { color: var(--p-inv-ink); }
+.form-section .field select { background: transparent; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 35%, transparent); border-radius: 0; padding-inline: 0; font-size: 17px; min-height: 44px; }
+.acks { border: 0; padding: var(--s-4) 0 0; margin: 0; display: grid; gap: var(--s-2); border-top: 1px solid var(--brand-gold-soft); }
+.acks legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s-3); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.ack { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; min-height: 32px; font-size: var(--t-small); line-height: 1.5; cursor: pointer; }
+.ack input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--p-accent); }
+
+/* terms page */
+.terms__body { max-width: 72ch; }
+.terms__body h2 { font: 400 26px/1.2 var(--font-display); margin: var(--s-7) 0 var(--s-3); }
+.terms__body p { margin: 0 0 var(--s-3); color: var(--muted); }
+.terms__body ul { margin: 0 0 var(--s-3); padding-left: 1.2em; color: var(--muted); }
+.terms__body li { margin-bottom: var(--s-1); }
+
+/* headings never break words with hyphens */
+h1, h2, h3, .belief__quote { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+#apply { padding-bottom: var(--s-9); }

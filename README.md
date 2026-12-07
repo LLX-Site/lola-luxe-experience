@@ -1,10 +1,12 @@
-# Lola Luxe Experience
+# Lola Lux Experience
 
-Website for Lola Luxe Experience, an event and production company. Plain static HTML.
+Website for Lola Lux Experience LLC, a luxury event design and floral artistry studio. Plain static HTML.
+The page copy comes from Lola's "Lola Lux Experience Website" doc.
 
 ## Edit and preview
 
 Page text, links and photos live in `build.py`; brand colors and page styles in `site.css`.
+The Christmas Gift's official terms live in `christmas-gift-terms.md`.
 
 ```bash
 python3 build.py
@@ -16,13 +18,17 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Don't hand-edit the built pages: a rebuild overwrites them.
 
+## Pages
+
+Home, About LLX, Services, Portfolio, Inquiry (button to HoneyBook), The Ultimate Christmas Gift
+(with its application) and its official terms.
+
 ## Before launch
 
-- Set `HONEYBOOK_URL` in `build.py` to the real inquiry link (it points at honeybook.com for now).
-- Replace the stand-in photographs in `assets/img/` with LLX photos, then update `credits-list.html` and rebuild.
-- Confirm the service names, descriptions and process wording; they were drafted without company details.
+- Replace the stand-in photographs in `assets/img/` with LLX event photographs and a portrait of Lola,
+  then update `credits-list.html` and rebuild. The Portfolio page is all stand-ins.
 - Set `INSTAGRAM_URL` and `TIKTOK_URL` in `build.py` to the company profiles.
-- Raffle (`raffle.html`): set `RAFFLE_FORM_ENDPOINT` in `build.py`, or entries are not received.
-  Before opening it, have an attorney confirm a paid raffle is legal where you operate, and publish official rules
-  (ticket price, draw date, eligibility, refunds, what "free setup" covers) and a privacy notice.
+- Christmas Gift: set `RAFFLE_FORM_ENDPOINT` in `build.py`, or applications are not received.
+  Have an attorney review the paid-entry raffle and the official terms before the campaign opens
+  on December 20, 2026 (section 22 still says "proposed paid-entry structure").
 - Add the logo, domain and contact details.
