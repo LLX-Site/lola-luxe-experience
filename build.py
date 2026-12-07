@@ -40,6 +40,8 @@ PHOTOS = {
     "hands":   ("f194443110", 1280, 908, [500, 960, 1280], "Couple holding hands at a set table"),
     "garden":  ("f189436526", 960, 1433, [500, 960], "Dessert table with flowers set up on a lawn"),
     "stage":   ("f197077388", 960, 1433, [500, 960], "Lighting truss and flowers at an outdoor stage"),
+    # Lola's own photograph, from her website doc
+    "lola":    ("llx-lola", 1365, 2048, [640, 960, 1365], "Lola Adeigbe in an olive gown before draped olive and burgundy velvet"),
 }
 
 
@@ -51,10 +53,11 @@ def img(key, sizes, cls="frame__img", eager=False, extra=""):
         return f"assets/img/photo-{pid}{suffix}.jpg"
 
     srcset = ", ".join(f"{src(x)} {x}w" for x in widths)
+    source = 'data-source="client"' if pid.startswith("llx") else 'data-source="stand-in" data-subject="stand-in"'
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     klass = f'class="{cls}" ' if cls else ""
     return (f'<img {klass}src="{src(widths[-1])}" srcset="{srcset}" sizes="{sizes}" width="{w}" '
-            f'height="{h}" alt="{alt}" {load} {extra} data-source="stand-in" data-subject="stand-in">')
+            f'height="{h}" alt="{alt}" {load} {extra} {source}>')
 
 
 ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
@@ -209,9 +212,23 @@ def card(href, photo, name, line, num):
 </a>'''
 
 
-home = hero("Extraordinary by design. <em>Unforgettable by experience.</em>",
-            "Lola Lux Experience is a luxury event design and floral artistry studio, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.",
-            "table", ("portfolio.html", "See the portfolio"), ("Founded 2019", "Floral artistry", "Full event design"))
+# The landing photograph is Lola's own (from her website doc): the words sit over the light drapes.
+FIRST_DANCE = ('<img class="hero__bg" src="assets/img/llx-first-dance-1440.jpg" '
+               'srcset="assets/img/llx-first-dance-640.jpg 640w, assets/img/llx-first-dance-960.jpg 960w, '
+               'assets/img/llx-first-dance-1440.jpg 1440w, assets/img/llx-first-dance-2048.jpg 2048w" '
+               'sizes="(max-width: 639px) 180vw, (max-width: 1023px) 140vw, 120vw" '
+               'width="2048" height="1537" alt="A couple&rsquo;s first dance on a cloud of low fog, framed by white floral arches and ivory draping" '
+               'fetchpriority="high" data-source="client">')
+home = f'''<section class="hero hero--photo hero--llx" data-enter data-calm="right" aria-labelledby="hero-h">
+  {FIRST_DANCE}
+  <div class="wrap"><div class="hero-text">
+    <div class="hero__text">
+      <h1 id="hero-h">Extraordinary by design. <em>Unforgettable by experience.</em></h1>
+      <p class="t-lead">Lola Lux Experience is a luxury event design and floral artistry studio, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.</p>
+      <div class="btn-row">{button()}{button("secondary", "See the portfolio", "portfolio.html")}</div>
+    </div>
+  </div></div>
+</section>'''
 home += f'''
 <section class="section" id="services" aria-labelledby="services-h">
   <div class="wrap">
@@ -243,7 +260,7 @@ page("index.html", f"{NAME}: luxury event design and floral artistry",
 # ---------- About LLX ----------
 about = hero("Meet Lola, <em>the designer</em>",
              "Elizabeth &ldquo;Lola&rdquo; Adeigbe is the founder and creative director of Lola Lux Experience, the event design studio she founded in 2019.",
-             "garden", ("services.html", "See the services"), ("Founder &amp; Creative Director", "Founded 2019", "Washington, DC metro"))
+             "lola", ("services.html", "See the services"), ("Founder &amp; Creative Director", "Founded 2019", "Washington, DC metro"))
 about += f'''
 <section class="section ground-sage" id="story" aria-labelledby="story-h">
   <div class="wrap">
@@ -463,6 +480,35 @@ gift_form = (
     + f'<div class="btn-row"><button class="btn btn--primary" type="submit">Send our application{ARROW}</button></div>'
       '<p class="form__status" role="status" data-form-status></p></form>')
 
+FAQ = [
+    ("What is The Ultimate Christmas Gift?", ["An exclusive holiday campaign presented by Lola Lux Experience, offering one extraordinary couple a luxury wedding design and production experience valued at $30,000.", "Participation is limited to 15 approved couples celebrating their weddings in 2027."]),
+    ("When does the campaign begin and end?", ["The campaign begins on December 20, 2026, and concludes on December 25, 2026. All required payments and booking documentation must be completed by December 25, 2026."]),
+    ("How much does it cost to participate?", ["The participation payment is $1,500 per approved couple. Payment is requested only after your application has been reviewed and approved."]),
+    ("Does submitting an application guarantee participation?", ["No. All applications are subject to eligibility verification, wedding date availability and approval by Lola Lux Experience."]),
+    ("How long do we have to complete our payment?", ["Approved couples must pay their $1,500 raffle invoice within 24 hours of receipt and no later than December 25, 2026.", "Failure to complete payment within the designated timeframe may result in your opportunity being extended to another eligible couple."]),
+    ("What happens if we are not selected for the grand gift?", ["Your entire $1,500 payment will be applied toward your contracted 2027 wedding investment with Lola Lux Experience.", "Your payment is not an additional fee. It is credited toward your total wedding balance."]),
+    ("What happens to our $1,500 payment if we win?", ["Your $1,500 payment will be applied toward the $30,000 luxury wedding design and production experience. Lola Lux Experience will gift the remaining $28,500 in services."]),
+    ("Is there a minimum wedding investment?", ["Yes. Lola Lux Experience requires a minimum wedding design investment of $10,000.", "For example, if your contracted wedding design investment is $10,000 and you are not selected for the grand gift, your $1,500 payment will be credited toward your balance, leaving a remaining investment of $8,500."]),
+    ("What services are included in the grand gift?", ["The grand gift may include full wedding design and conceptualization, floral artistry, luxury tablescape styling, custom installations, fabrication, draping, lighting, specialty rentals and event production.", "Your final experience will be individually curated during the design development process, within the $30,000 total experience value."]),
+    ("Are all 2027 wedding dates eligible?", ["The campaign is open to weddings taking place in 2027, excluding January, February, March and August. All wedding dates are subject to Lola Lux Experience&rsquo;s availability."]),
+    ("What wedding locations are eligible?", ["Weddings must take place within Washington, DC, Maryland, Virginia or Delaware."]),
+    ("Can we apply without a confirmed wedding venue?", ["No. All applicants must have a confirmed wedding date and contracted wedding venue at the time of application."]),
+    ("Do we need a wedding planner or coordinator?", ["Yes. All participating couples must have a professional wedding planner or wedding coordinator.", "Lola Lux Experience specializes in wedding design and production. Wedding planning and coordination services are not included in the grand gift."]),
+    ("Can we participate if our wedding has more than 200 guests?", ["Yes. The grand gift is designed to accommodate weddings of up to 200 guests. Additional guest-related design and production requirements will be quoted separately."]),
+    ("Can we customize our wedding design if we win?", ["Absolutely. Every LLX wedding experience is individually curated. Our team will work with you to develop a personalized design that reflects your vision, aesthetic and love story within the approved grand gift value."]),
+    ("What if our desired wedding design exceeds $30,000?", ["You may enhance your wedding experience beyond the grand gift value. Any additional services, upgrades or enhancements exceeding the $30,000 total value will be quoted separately."]),
+    ("Are raffle tickets refundable?", ["All raffle ticket purchases are final sale, non-refundable and non-transferable, except where otherwise required by applicable law."]),
+    ("Can we change our wedding date after securing our booking?", ["All requested date changes must be submitted in writing and are subject to Lola Lux Experience&rsquo;s availability and approval.", "The new wedding date must remain within the eligible 2027 wedding dates."]),
+    ("Can we transfer our booking or grand gift to another couple?", ["No. All bookings, payments, promotional credits and grand gift winnings are strictly non-transferable to another individual, couple or event."]),
+    ("Can we receive the grand gift in cash?", ["No. The grand gift is exclusively applicable toward approved wedding design and production services and has no cash redemption value."]),
+    ("How will the winning couple be selected?", ["One winning couple will be randomly selected from all eligible entries in accordance with the final approved campaign rules on December 31, 2026."]),
+    ("How will we know if we have won?", ["The winning couple will be notified privately via email, using the email address provided on their application, on December 31, 2026.", "All other participating couples will receive email confirmation regarding their $1,500 wedding credit."]),
+    ("Will the winning couple be publicly announced?", ["No. To honor the winning couple&rsquo;s privacy and preserve the exclusivity of their wedding experience, Lola Lux Experience will not publicly announce their identity before their wedding has taken place, except where required by law.", "Following the wedding, their extraordinary experience may be showcased on our website and/or social media."]),
+    ("How do we apply?", ["Complete The Ultimate Christmas Gift application on this page. Our team will review your application and contact you regarding your eligibility, wedding date availability and next steps."]),
+]
+faq_items = "".join(
+    '<div class="faq__item"><h3>' + q + '</h3>' + "".join(f"<p>{x}</p>" for x in a) + '</div>' for q, a in FAQ)
+
 apply = button("primary", "Apply for the experience", "#apply")
 gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
@@ -503,7 +549,7 @@ gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h"
         <li><span class="rows__name">Application review</span><p>We confirm eligibility, date availability and fit with our full-service wedding design.</p></li>
         <li><span class="rows__name">Receive your invitation</span><p>Approved couples receive an exclusive invitation and a $1,500 raffle invoice.</p></li>
         <li><span class="rows__name">Secure your wedding</span><p>Pay within 24 hours and finish your booking documents by December 25, 2026.</p></li>
-        <li><span class="rows__name">The grand gift reveal</span><p>One couple is notified privately by email; every other couple is told their $1,500 is applied to their wedding.</p></li>
+        <li><span class="rows__name">The grand gift reveal</span><p>On December 31, 2026 one couple is selected and told privately by email; every other couple is told their $1,500 is applied to their wedding.</p></li>
       </ul>
       <div class="frame frame--photo frame--fill span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 50vw")}</div>
     </div>
@@ -520,6 +566,12 @@ gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h"
   <div class="wrap">
     {head("apply-h", "The application", "Apply for <em>the experience</em>", "Sending the application is free; approved couples receive their invoice by email.")}
     {gift_form}
+  </div>
+</section>
+<section class="section faq-section" id="faq" aria-labelledby="faq-h" style="height:auto">
+  <div class="wrap" style="height:auto">
+    {head("faq-h", "FAQ", "Your questions, <em>answered</em>")}
+    <div class="faq faq--two">{faq_items}</div>
   </div>
 </section>'''
 page("christmas-gift.html", f"The Ultimate Christmas Gift: {NAME}",

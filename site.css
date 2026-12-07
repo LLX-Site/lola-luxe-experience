@@ -190,3 +190,63 @@ p.eyebrow.eyebrow { display: flex; align-items: center; gap: var(--s-3); margin:
 h1, h2, h3, h4, p, li, dt, dd, label, legend, a, span, blockquote { overflow-wrap: normal; word-break: normal; }
 #apply { padding-bottom: var(--s-9); }
 .nobr { white-space: nowrap; }
+
+/* ---------- Home: Lola's first-dance photograph across the first screen, the words over the drapes ---------- */
+.hero--llx { --ly-pos: 30% 50%; background: #efe6d8; }
+.hero--llx .hero__text { width: calc(50% - var(--gutter) / 2); }
+@media (min-width: 1024px) {
+  .hero--llx:not([data-box="none"]) .hero__text { padding: clamp(32px, 3.4vw, 56px); border-radius: var(--r-lg);
+    background: rgb(247 243 232 / .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgb(169 138 69 / .35); box-shadow: 0 30px 60px -40px rgb(42 46 30 / .45); }
+}
+
+.hero--llx h1 { font-size: clamp(44px, 3vw + 14px, 72px); line-height: 1.02; max-width: 12ch; color: var(--p-ink); }
+.hero--llx h1 em { color: var(--p-accent); }
+.hero--llx .t-lead { color: #3a3d2c; max-width: 40ch; margin-top: var(--s-5); }
+.hero--llx .btn-row { margin-top: var(--s-6); }
+/* tablet and phone: the photograph stays under the words; they sit over the band of fog at its foot */
+@media (max-width: 1023px) {
+  .hero--llx { background: #f5f2ec; display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 100svh; box-sizing: border-box; --photo: 22svh; }
+  .hero--llx > .hero__bg { top: var(--nav, 56px); height: calc(74% - var(--nav, 56px)); object-position: 34% 30%; }
+  /* the photograph's own fog runs on into the page: a soft fade at its foot, the words over it */
+  .hero--llx::after { content: ""; position: absolute; left: 0; right: 0; top: 44%; height: 31%; z-index: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(245 242 236 / 0), rgb(245 242 236 / .85) 70%, #f5f2ec); }
+  .hero--llx > .wrap > .hero-text, .hero--llx[data-calm] > .wrap > .hero-text { justify-content: flex-end; }
+  .hero--llx .hero__text { width: 100%; padding-bottom: var(--s-6); }
+  .hero--llx h1 { font-size: clamp(38px, 6vw + 14px, 60px); max-width: 12ch; }
+}
+@media (max-width: 639px) {
+  .hero--llx { --photo: 18svh; }
+  .hero--llx > .hero__bg { height: calc(62% - var(--nav, 56px)); object-position: 36% 30%; }
+  .hero--llx::after { top: 34%; height: 29%; }
+  .hero--llx h1 { font-size: 36px; }
+  .hero--llx .t-lead { font-size: 15px; margin-top: var(--s-3); }
+  .hero--llx .hero__text { padding-bottom: var(--s-4); }
+  .hero--llx .btn-row { margin-top: var(--s-4); }
+}
+
+/* christmas gift FAQ: two columns of always-open answers */
+.faq-section { padding-bottom: var(--s-9); }
+.faq--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.faq--two > .faq__item:nth-child(2) { padding-top: 0; }
+.faq--two .faq__item { border-bottom-color: var(--brand-gold-soft); }
+.faq--two .faq__item h3 { font: 400 22px/1.25 var(--font-display); letter-spacing: -0.005em; }
+.faq--two .faq__item p { color: var(--muted); font-size: var(--t-body); }
+@media (max-width: 767px) { .faq--two { grid-template-columns: 1fr; } .faq--two > .faq__item:nth-child(2) { padding-top: var(--s-4); } }
+
+/* closing footer: the close row is never shorter than what it holds, so its photograph can never run over the
+   links below it, in any browser or window size (the kit lets that row shrink to nothing) */
+footer.closing > .wrap { grid-template-rows: minmax(max-content, 1fr) auto; }
+@media (max-width: 639px) {
+  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(max-content, 1fr) minmax(max-content, 1fr); }
+}
+
+/* About: Lola's portrait keeps her face in the frame at every crop */
+.hero-visual img[src*="llx-lola"] { object-position: 50% 24%; }
+footer.closing .closing__cta > .close__media { min-height: clamp(110px, 14svh, 140px); }
+@media (max-width: 639px) and (max-height: 780px) {
+  .hero--llx { --photo: 8svh; }
+  .hero--llx .t-lead { font-size: 14px; }
+  .hero--llx h1 { font-size: 33px; }
+}
