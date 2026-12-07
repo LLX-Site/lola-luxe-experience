@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writes the site pages from Lola's website copy. Edit this file, then run: python3 build.py"""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -141,7 +142,19 @@ def footer(title, line, photo=None, href="inquiry.html"):
 </footer>'''
 
 
+COMPOUND = re.compile(r"[\w$,.]+(?:(?:-|&ndash;|\u2013)[\w$,.+]+)+")
+
+
+def keep_whole(html):
+    """Wrap hyphenated words (large-scale, $10,000&ndash;$14,999) so a line never breaks inside them.
+    Only visible text is touched: tags, attributes, scripts and styles are left as they are."""
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>|<option.*?</option>|<[^>]+>)", html, flags=re.S)
+    return "".join(x if i % 2 else COMPOUND.sub(lambda m: f'<span class="nobr">{m.group(0)}</span>', x)
+                   for i, x in enumerate(parts))
+
+
 def page(filename, title, description, body, foot, moment=False, bar=None):
+    body, foot = keep_whole(body), keep_whole(foot)
     preload = ('<script>document.documentElement.classList.add(\'mo-js\');setTimeout(()=>document.documentElement.classList.add(\'mo-safe\'),2500)</script>\n'
                '<link rel="modulepreload" href="assets/moments/moments.js">\n'
                '<link rel="modulepreload" href="assets/moments/lib.js">\n'
