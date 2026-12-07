@@ -64,7 +64,14 @@ def button(kind="primary", label=ACTION, href=HONEYBOOK_URL, more=""):
     return f'<a class="btn btn--{kind} {more}" href="{href}">{label}{arrow}</a>'
 
 
-LOGO = f'<a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>{NAME}</a>'
+LOGO = ('<a class="nav__logo" href="index.html" aria-label="Lola Luxe Experience, home">'
+        '<span class="mark" data-mark="ring" aria-hidden="true"></span>'
+        '<span class="logo__words"><span class="logo__name">Lola Luxe</span><span class="logo__sub">Experience</span></span></a>')
+
+
+def head(hid, eyebrow, title, sub="", klass="section-head"):
+    line = f"<p>{sub}</p>" if sub else ""
+    return f'<div class="{klass}"><p class="eyebrow">{eyebrow}</p><h2 id="{hid}">{title}</h2>{line}</div>'
 
 
 def header(current):
@@ -82,7 +89,8 @@ def header(current):
 </header>'''
 
 
-def hero(title, lead, photo, second):
+def hero(title, lead, photo, second, facts=()):
+    strip = ("<ul class=\"hero-facts\">" + "".join(f"<li>{f}</li>" for f in facts) + "</ul>") if facts else ""
     return f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text grid hero-split">
@@ -90,6 +98,7 @@ def hero(title, lead, photo, second):
         <h1 id="hero-h">{title}</h1>
         <p class="t-lead">{lead}</p>
         <div class="btn-row">{button()}{button("secondary", second[1], second[0])}</div>
+        {strip}
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">
         {img(photo, "(max-width: 639px) 190vw, 80vw", eager=True)}
@@ -102,14 +111,14 @@ def hero(title, lead, photo, second):
 def footer(title, line, photo=None):
     if photo:
         close = f'''<div class="closing__cta close--photo">
-      <div class="section-head--split"><div><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button()}</div>
+      <div class="section-head--split"><div><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button()}</div>
       <div class="close__media">{img(photo, "(max-width: 639px) 190vw, 100vw", cls="")}</div>
     </div>'''
         klass = "footer closing"
     else:
         close = f'''<div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">{title}</h2><p>{line}</p></div>
-      {button("primary", more="btn--xl btn--wide")}
+      <div class="section-head section-head--center"><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p>{line}</p></div>
+      <div class="btn-row">{button("primary", more="btn--xl")}</div>
     </div>'''
         klass = "footer closing"
     return f'''<footer class="{klass}" id="contact" aria-labelledby="close-h">
@@ -117,7 +126,7 @@ def footer(title, line, photo=None):
     {close}
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4">{LOGO}<p class="footer__lede">Event planning and production.</p></div>
+        <div class="span-6 stack-4">{LOGO}<p class="footer__lede">Event planning <em>and</em> production.</p></div>
         <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li></ul></div>
         <div class="span-3 footer__col"><h3>See more</h3><ul><li><a href="gallery.html">Gallery</a></li><li><a href="inquire.html">Inquire</a></li></ul></div>
       </div>
@@ -154,7 +163,7 @@ def page(filename, title, description, body, foot, moment=False, bar=None):
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -179,30 +188,30 @@ def page(filename, title, description, body, foot, moment=False, bar=None):
 
 
 # ---------- Home ----------
-def card(href, photo, name, line):
+def card(href, photo, name, line, num):
     return f'''<a class="card card--open span-4" href="{href}">
   <div class="frame frame--photo frame--portrait">{img(photo, "(max-width: 639px) 100vw, 33vw")}</div>
-  <h3>{name}</h3><p>{line}</p>
+  <span class="card__num">{num}</span><h3>{name}</h3><p>{line}</p>
 </a>'''
 
 
-home = hero("Event planning and production company",
+home = hero("Wedding and event planning, <em>designed and produced</em>",
             "4 services, from event design to day-of coordination. Each event starts with one consultation about your date and occasion.",
-            "table", ("gallery.html", "See the gallery"))
+            "table", ("gallery.html", "See the gallery"), ("Design", "Planning", "Production"))
 home += f'''
 <section class="section" id="services" aria-labelledby="services-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="services-h">Planning, design and production services</h2></div>
+    {head("services-h", "What we do", "Planning, design <em>and production</em> services")}
     <div class="grid cards-3">
-      {card("services.html", "dining", "Event design", "Colors, florals, tables and lighting, drawn together before anything is ordered.")}
-      {card("services.html", "cake", "Planning", "Budget, timeline and vendors kept in one plan that you can read.")}
-      {card("services.html", "stage", "Production", "Setup, staging and lighting, then a run of show on the day.")}
+      {card("services.html", "dining", "Event design", "Colors, florals, tables and lighting, drawn together before anything is ordered.", "01")}
+      {card("services.html", "cake", "Planning", "Budget, timeline and vendors kept in one plan that you can read.", "02")}
+      {card("services.html", "stage", "Production", "Setup, staging and lighting, then a run of show on the day.", "03")}
     </div>
   </div>
 </section>
 <section class="section" id="process" data-moment="photo-chapters" aria-labelledby="process-h">
   <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="process-h">From consultation to event day</h2><p>Three steps, in the order they happen.</p></div>
+    <div class="mo-ph__head"><p class="eyebrow">How it works</p><h2 id="process-h">From consultation <em>to event day</em></h2><p>Three steps, in the order they happen.</p></div>
     <ol class="mo-ph__list">
       <li class="mo-ph__ch"><figure class="mo-ph__pic">{img("dessert", "(max-width: 639px) 240vw, 100vw", cls="")}</figure>
         <h3>Meet for a consultation</h3><p>You describe the occasion, guest count, date and budget. We ask what matters most.</p></li>
@@ -215,16 +224,16 @@ home += f'''
 </section>'''
 page("index.html", f"{NAME}: event planning and production",
      "Lola Luxe Experience plans, designs and produces events, starting with one consultation.",
-     home, footer("Plan your event with us", "Start with a consultation about your date and occasion.", "terrace"), moment=True)
+     home, footer("Plan your event <em>with us</em>", "Start with a consultation about your date and occasion.", "terrace"), moment=True)
 
 # ---------- About ----------
-about = hero("About our event production company",
+about = hero("An event planning <em>and production</em> company",
              "Lola Luxe Experience plans and produces events through 4 services, from design to the day itself.",
-             "garden", ("services.html", "See our services"))
+             "garden", ("services.html", "See our services"), ("One plan", "One lead", "One consultation to start"))
 about += f'''
 <section class="section ground-sage" id="approach" aria-labelledby="approach-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="approach-h">How we run your event</h2></div>
+    {head("approach-h", "Our approach", "How we run <em>your event</em>")}
     <div class="grid grid--top fill">
       <ul class="rows span-6">
         <li><span class="rows__name">One written plan</span><p>Timeline, vendors and budget sit in one place, updated as choices are made.</p></li>
@@ -237,7 +246,7 @@ about += f'''
 </section>'''
 page("about.html", f"About {NAME}",
      "How Lola Luxe Experience plans and runs events, from consultation to event day.",
-     about, footer("Tell us about your occasion", "A consultation is where every event starts."))
+     about, footer("Tell us about <em>your occasion</em>", "A consultation is where every event starts."))
 
 # ---------- Services ----------
 SERVICES = [
@@ -252,13 +261,13 @@ rows = "".join(
 peeks = "".join(
     img(p, "(max-width: 639px) 100vw, 50vw", extra=f'data-peek-for="{k}"' + ("" if i == 0 else " hidden"))
     for i, (k, p, _, _) in enumerate(SERVICES))
-services = hero("Event planning and production services",
+services = hero("Event services, <em>from design to production</em>",
                 "Choose from 4 services: design, full planning, day-of coordination or production.",
-                "cake", ("#offer", "Compare the services"))
+                "cake", ("#offer", "Compare the services"), ("Pricing on request", "Consultation first"))
 services += f'''
 <section class="section" id="offer" aria-labelledby="offer-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="offer-h">Four event services</h2><p>Pricing is on request, after we know your date and scope.</p></div>
+    {head("offer-h", "The services", "Four <em>event</em> services", "Pricing is on request, after we know your date and scope.")}
     <div class="grid grid--top fill" data-peek>
       <ul class="rows span-6" data-assumed>{rows}</ul>
       <div class="frame frame--photo frame--fill span-6 start-7">{peeks}</div>
@@ -267,7 +276,7 @@ services += f'''
 </section>'''
 page("services.html", f"Services: {NAME}",
      "Event design, full planning, day-of coordination and production, with pricing on request.",
-     services, footer("Ask for your event quote", "Pricing follows a consultation about date and scope."))
+     services, footer("Ask for your <em>event quote</em>", "Pricing follows a consultation about date and scope."))
 
 
 # ---------- Gallery ----------
@@ -277,34 +286,34 @@ def tiles(keys):
         for k in keys)
 
 
-gallery = hero("Event design and table gallery",
+gallery = hero("A gallery of event <em>tables and settings</em>",
                "12 photographs of tables, ceremonies, desserts and lighting to point at in your consultation.",
                "terrace", ("#settings", "See the settings"))
 gallery += f'''
 <section class="section" id="settings" aria-labelledby="settings-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="settings-h">Event photos of tables and ceremonies</h2></div>
+    {head("settings-h", "Tables and ceremonies", "Event photos of <em>tables and ceremonies</em>")}
     <div class="grid wall fill">{tiles(["dining", "altar", "hall", "banquet", "chairs", "table"])}</div>
   </div>
 </section>
 <section class="section ground-inverse" id="details" aria-labelledby="details-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="details-h">Event photos of cakes and lighting</h2></div>
+    {head("details-h", "Desserts and lighting", "Event photos of <em>cakes and lighting</em>")}
     <div class="grid wall fill">{tiles(["cake", "dessert", "garden", "lights", "stage", "hands"])}</div>
   </div>
 </section>'''
 page("gallery.html", f"Gallery: {NAME}",
      "Photographs of tables, ceremony settings, dessert displays and event lighting.",
-     gallery, footer("Plan a setting of your own", "Bring the pictures you like to the consultation."))
+     gallery, footer("Plan a setting <em>of your own</em>", "Bring the pictures you like to the consultation."))
 
 # ---------- Inquire ----------
-inquire = hero("Book an event consultation",
+inquire = hero("Book an event <em>consultation</em>",
                "The inquiry form opens in HoneyBook. 4 details help: date, guest count, budget and pictures.",
-               "hall", ("#prepare", "See what to bring"))
+               "hall", ("#prepare", "See what to bring"), ("Date", "Guest count", "Budget", "Pictures"))
 inquire += f'''
 <section class="section ground-sage" id="prepare" aria-labelledby="prepare-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="prepare-h">Details to bring to your consultation</h2></div>
+    {head("prepare-h", "Before we meet", "Details to bring <em>to your consultation</em>")}
     <div class="grid grid--top fill">
       <ul class="rows span-6">
         <li><span class="rows__name">Date and place</span><p>Your date or season, and the venue if you have one.</p></li>
@@ -318,7 +327,7 @@ inquire += f'''
 </section>'''
 page("inquire.html", f"Inquire: {NAME}",
      "Send an inquiry to Lola Luxe Experience through HoneyBook and set up a consultation.",
-     inquire, footer("Send your event inquiry", "The form opens in HoneyBook."))
+     inquire, footer("Send your <em>event inquiry</em>", "The form opens in HoneyBook."))
 
 # ---------- Christmas raffle for 2027 couples ----------
 def field(name, label, error="", kind="text", required=True, auto="off", extra=""):
@@ -361,16 +370,17 @@ raffle_form = (
       '<textarea id="r-notes" name="notes"></textarea></div>'
     + f'<div class="btn-row"><button class="btn btn--primary" type="submit">Send our raffle form{ARROW}</button></div>'
       '<p class="form__status" role="status" data-form-status></p>'
-      '<p class="t-small muted field--full">Sending the form is free and does not enter you yet.</p></form>')
+      '</form>')
 
 fill = button("primary", "Fill out the form", "#enter")
 raffle = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text grid hero-split">
       <div class="hero-copy span-5">
-        <h1 id="hero-h">Event planning raffle for 2027 weddings</h1>
+        <h1 id="hero-h">A Christmas event raffle for <em>2027 weddings</em></h1>
         <p class="t-lead">A Christmas raffle for couples marrying in 2027. The winners get their wedding setup free. Entry takes a paid ticket.</p>
         <div class="btn-row">{fill}{button("secondary", "See how it works", "#how")}</div>
+        <ul class="hero-facts"><li>2027 weddings</li><li>Winner&rsquo;s setup free</li><li>Ticket becomes a deposit</li></ul>
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">{img("hands", "(max-width: 639px) 190vw, 80vw", eager=True)}</div>
     </div>
@@ -378,14 +388,14 @@ raffle = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-
 </section>
 <section class="section ground-sage" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="how-h">Event raffle steps</h2></div>
+    {head("how-h", "How it works", "Event raffle <em>steps</em>")}
     <div class="grid grid--top fill">
       <ul class="rows span-6">
-        <li><span class="rows__name">1. Fill out the form</span><p>Tell us when and where you are getting married.</p></li>
-        <li><span class="rows__name">2. Lola reviews it</span><p>Each form is approved before a ticket is offered.</p></li>
-        <li><span class="rows__name">3. Get your HoneyBook quote</span><p>Lola sends it to approved couples.</p></li>
-        <li><span class="rows__name">4. Pay to enter</span><p>Once you pay, you are in the raffle.</p></li>
-        <li><span class="rows__name">Not drawn?</span><p>What you paid becomes a deposit toward your wedding with us.</p></li>
+        <li><span class="rows__name">Fill out the form</span><p>Tell us when and where you are getting married.</p></li>
+        <li><span class="rows__name">Lola reviews it</span><p>Each form is approved before a ticket is offered.</p></li>
+        <li><span class="rows__name">Get your HoneyBook quote</span><p>Lola sends it to approved couples.</p></li>
+        <li><span class="rows__name">Pay to enter</span><p>Once you pay, you are in the raffle.</p></li>
+        <li class="rows__aside"><span class="rows__name">Not drawn?</span><p>What you paid becomes a deposit toward your wedding with us.</p></li>
       </ul>
       <div class="frame frame--photo frame--fill span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 50vw")}</div>
     </div>
@@ -393,13 +403,13 @@ raffle = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-
 </section>
 <section class="section form-section booking-form" style="--hm: 2" id="enter" aria-labelledby="enter-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="enter-h">Event raffle entry form</h2></div>
+    {head("enter-h", "Enter", "Event raffle <em>entry form</em>", "Sending the form is free and does not enter you yet.")}
     {raffle_form}
   </div>
 </section>'''
 page("raffle.html", f"2027 wedding raffle: {NAME}",
      "A Christmas raffle for couples marrying in 2027: send the form, get approved, pay your HoneyBook quote to enter.",
-     raffle, footer("Ask us about your wedding", "A consultation covers your date, venue and plans."), bar=fill)
+     raffle, footer("Ask us about <em>your wedding</em>", "A consultation covers your date, venue and plans."), bar=fill)
 
 # ---------- Photograph credits (the list lives in credits-list.html) ----------
 credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" style="height:auto">
@@ -410,5 +420,5 @@ credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" 
 </section>'''
 page("credits.html", f"Photograph credits: {NAME}",
      "Photographers, licences and source pages of the photographs on this website.",
-     credits, footer("Plan your event with us", "Start with a consultation about your date and occasion."))
+     credits, footer("Plan your event <em>with us</em>", "Start with a consultation about your date and occasion."))
 print("built 7 pages")

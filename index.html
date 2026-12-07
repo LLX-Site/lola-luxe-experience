@@ -16,7 +16,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -32,7 +32,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>Lola Luxe Experience</a>
+    <a class="nav__logo" href="index.html" aria-label="Lola Luxe Experience, home"><span class="mark" data-mark="ring" aria-hidden="true"></span><span class="logo__words"><span class="logo__name">Lola Luxe</span><span class="logo__sub">Experience</span></span></a>
     <nav class="nav__links" aria-label="Main"><div class="nav__item"><a class="nav__link" href="about.html">About</a></div><div class="nav__item"><a class="nav__link" href="services.html">Services</a></div><div class="nav__item"><a class="nav__link" href="gallery.html">Gallery</a></div><div class="nav__item"><a class="nav__link" href="inquire.html">Inquire</a></div><div class="nav__item"><a class="nav__link" href="raffle.html">Raffle</a></div></nav>
     <div class="nav__actions"><a class="btn btn--primary " href="https://www.honeybook.com/">Book a consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -43,9 +43,10 @@
   <div class="wrap">
     <div class="hero-text grid hero-split">
       <div class="hero-copy span-5">
-        <h1 id="hero-h">Event planning and production company</h1>
+        <h1 id="hero-h">Wedding and event planning, <em>designed and produced</em></h1>
         <p class="t-lead">4 services, from event design to day-of coordination. Each event starts with one consultation about your date and occasion.</p>
         <div class="btn-row"><a class="btn btn--primary " href="https://www.honeybook.com/">Book a consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary " href="gallery.html">See the gallery</a></div>
+        <ul class="hero-facts"><li>Design</li><li>Planning</li><li>Production</li></ul>
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">
         <img class="frame__img" src="assets/img/photo-f189923665-960.jpg" srcset="assets/img/photo-f189923665-500.jpg 500w, assets/img/photo-f189923665-960.jpg 960w" sizes="(max-width: 639px) 190vw, 80vw" width="960" height="1433" alt="Wedding table with flowers, fruit and green napkins" fetchpriority="high"  data-source="stand-in" data-subject="stand-in">
@@ -55,26 +56,26 @@
 </section>
 <section class="section" id="services" aria-labelledby="services-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="services-h">Planning, design and production services</h2></div>
+    <div class="section-head"><p class="eyebrow">What we do</p><h2 id="services-h">Planning, design <em>and production</em> services</h2></div>
     <div class="grid cards-3">
       <a class="card card--open span-4" href="services.html">
   <div class="frame frame--photo frame--portrait"><img class="frame__img" src="assets/img/photo-f196430913-960.jpg" srcset="assets/img/photo-f196430913-500.jpg 500w, assets/img/photo-f196430913-960.jpg 960w" sizes="(max-width: 639px) 100vw, 33vw" width="960" height="1433" alt="Place settings and floral centerpieces on a long table" loading="lazy" decoding="async"  data-source="stand-in" data-subject="stand-in"></div>
-  <h3>Event design</h3><p>Colors, florals, tables and lighting, drawn together before anything is ordered.</p>
+  <span class="card__num">01</span><h3>Event design</h3><p>Colors, florals, tables and lighting, drawn together before anything is ordered.</p>
 </a>
       <a class="card card--open span-4" href="services.html">
   <div class="frame frame--photo frame--portrait"><img class="frame__img" src="assets/img/photo-f197293152-960.jpg" srcset="assets/img/photo-f197293152-500.jpg 500w, assets/img/photo-f197293152-960.jpg 960w" sizes="(max-width: 639px) 100vw, 33vw" width="960" height="1433" alt="Tiered wedding cake on a garden table" loading="lazy" decoding="async"  data-source="stand-in" data-subject="stand-in"></div>
-  <h3>Planning</h3><p>Budget, timeline and vendors kept in one plan that you can read.</p>
+  <span class="card__num">02</span><h3>Planning</h3><p>Budget, timeline and vendors kept in one plan that you can read.</p>
 </a>
       <a class="card card--open span-4" href="services.html">
   <div class="frame frame--photo frame--portrait"><img class="frame__img" src="assets/img/photo-f197077388-960.jpg" srcset="assets/img/photo-f197077388-500.jpg 500w, assets/img/photo-f197077388-960.jpg 960w" sizes="(max-width: 639px) 100vw, 33vw" width="960" height="1433" alt="Lighting truss and flowers at an outdoor stage" loading="lazy" decoding="async"  data-source="stand-in" data-subject="stand-in"></div>
-  <h3>Production</h3><p>Setup, staging and lighting, then a run of show on the day.</p>
+  <span class="card__num">03</span><h3>Production</h3><p>Setup, staging and lighting, then a run of show on the day.</p>
 </a>
     </div>
   </div>
 </section>
 <section class="section" id="process" data-moment="photo-chapters" aria-labelledby="process-h">
   <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="process-h">From consultation to event day</h2><p>Three steps, in the order they happen.</p></div>
+    <div class="mo-ph__head"><p class="eyebrow">How it works</p><h2 id="process-h">From consultation <em>to event day</em></h2><p>Three steps, in the order they happen.</p></div>
     <ol class="mo-ph__list">
       <li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="assets/img/photo-f186339135.jpg" srcset="assets/img/photo-f186339135-500.jpg 500w, assets/img/photo-f186339135-960.jpg 960w, assets/img/photo-f186339135.jpg 1280w" sizes="(max-width: 639px) 240vw, 100vw" width="1280" height="853" alt="Dessert table with pastries and flowers" loading="lazy" decoding="async"  data-source="stand-in" data-subject="stand-in"></figure>
         <h3>Meet for a consultation</h3><p>You describe the occasion, guest count, date and budget. We ask what matters most.</p></li>
@@ -89,12 +90,12 @@
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
-      <div class="section-head--split"><div><h2 id="close-h">Plan your event with us</h2><p class="t-lead">Start with a consultation about your date and occasion.</p></div><a class="btn btn--primary " href="https://www.honeybook.com/">Book a consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <div class="section-head--split"><div><p class="eyebrow">Next step</p><h2 id="close-h">Plan your event <em>with us</em></h2><p class="t-lead">Start with a consultation about your date and occasion.</p></div><a class="btn btn--primary " href="https://www.honeybook.com/">Book a consultation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       <div class="close__media"><img src="assets/img/photo-f202314621.jpg" srcset="assets/img/photo-f202314621-500.jpg 500w, assets/img/photo-f202314621-960.jpg 960w, assets/img/photo-f202314621.jpg 1280w" sizes="(max-width: 639px) 190vw, 100vw" width="1280" height="853" alt="Long table with gold chairs on a sunny terrace" loading="lazy" decoding="async"  data-source="stand-in" data-subject="stand-in"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4"><a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>Lola Luxe Experience</a><p class="footer__lede">Event planning and production.</p></div>
+        <div class="span-6 stack-4"><a class="nav__logo" href="index.html" aria-label="Lola Luxe Experience, home"><span class="mark" data-mark="ring" aria-hidden="true"></span><span class="logo__words"><span class="logo__name">Lola Luxe</span><span class="logo__sub">Experience</span></span></a><p class="footer__lede">Event planning <em>and</em> production.</p></div>
         <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li></ul></div>
         <div class="span-3 footer__col"><h3>See more</h3><ul><li><a href="gallery.html">Gallery</a></li><li><a href="inquire.html">Inquire</a></li></ul></div>
       </div>
