@@ -43,3 +43,15 @@ You are the developer and the QA. Before you commit, open a PR, merge, or say a 
 - QA it: open a photo, step forward and back (including wrapping from the last photo to the first), then close it.
   Do this at desktop and phone widths.
 - The browser may keep old CSS/JS while you test locally. Hard-reload before trusting what you see.
+
+## Launch settings and SEO
+
+- The launch settings are at the top of `build.py`: `SITE_URL`, `EMAIL`, `PHONE`, `TIKTOK_URL` and `AREA_SERVED`.
+  Set them and rebuild. `SITE_URL` turns on canonical links, full addresses for link previews, the business
+  details' links and `sitemap.xml`. Empty settings are left out of the pages.
+- Page titles and descriptions are the arguments of each `page(...)` call. Keep titles to about 60 characters
+  and descriptions to about 155, and name the service and the area (Washington, DC, Maryland, Virginia).
+- The business details Google reads (`BUSINESS`) and the Christmas Gift FAQ (`FAQ_SCHEMA`) are schema.org
+  JSON in `build.py`. The credits and 404 pages are `noindex`.
+- Photos are WebP. Lola's have descriptive file names (`FILES` in `build.py`). Give a new photo a descriptive name too.
+- `404.html` uses `<base href="/">` so it works at any address Vercel shows it for.

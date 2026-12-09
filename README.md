@@ -28,7 +28,7 @@ Home, About LLX, Services, Portfolio, Inquiry (the HoneyBook form, embedded; eve
 - The home hero (`llx-first-dance-*.jpg`) and the About portrait (`photo-llx-lola-*.jpg`) are Lola's own photographs.
   Replace the other stand-in photographs in `assets/img/` with LLX event photographs, then update
   `credits-list.html` and rebuild. The Portfolio page uses only her photographs (`photo-llx-pf*`).
-- Set `TIKTOK_URL` in `build.py` to the company profile (Instagram is set).
+- Fill in the launch settings at the top of `build.py` (`SITE_URL`, `EMAIL`, `PHONE`, `TIKTOK_URL`) and rebuild.
 - Christmas Gift: set `RAFFLE_FORM_ENDPOINT` in `build.py`, or applications are not received.
   Have an attorney review the paid-entry raffle and the official terms before the campaign opens
   on December 20, 2026 (section 22 still says "proposed paid-entry structure").

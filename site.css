@@ -324,3 +324,15 @@ html body main#top > section.section:has(.pf-grid) > .wrap { height: auto; }
   .lightbox__next { right: calc(50% - 64px); }
 }
 .lightbox:focus { outline: none; }
+
+/* footer contact line, links from the service lists to the portfolio, page-not-found page */
+.footer__contact { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+.footer__contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.svc-link { margin-top: var(--s-4); }
+.svc-link a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.notfound { padding-block: calc(var(--nav, 72px) + var(--s-8, 64px)) var(--s-8, 64px); }
+.notfound__row { margin-top: var(--s-5); }
+
+/* the closing footer is at least one screen, and grows instead of letting its links spill past the page end */
+html body footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
+html body footer.closing > .wrap { height: auto; min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar, 0px)); }

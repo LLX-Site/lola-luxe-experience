@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writes the site pages from Lola's website copy. Edit this file, then run: python3 build.py"""
+import json
 import re
 from pathlib import Path
 
@@ -16,9 +17,18 @@ HONEYBOOK_EMBED = (f'<div class="hb-p-{HONEYBOOK_PLACEMENT}-1"></div>'
                    '"https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js",'
                    f'"{HONEYBOOK_PLACEMENT}");</script>')
 
+# ---------- Launch settings: fill these in, then run python3 build.py ----------
+# The live address, with https:// and no slash at the end, e.g. "https://www.lolaluxexperience.com".
+# Turns on canonical links, full addresses for link previews, the business details' links and sitemap.xml.
+SITE_URL = ""
+# Contact details for the footer and for Google. Leave empty to leave them out.
+EMAIL = ""
+PHONE = ""  # e.g. "+1 202 555 0100"
 INSTAGRAM_URL = "https://www.instagram.com/llxexperience/"
-# TEMPORARY: replace with the company's TikTok profile, then rebuild.
-TIKTOK_URL = "https://www.tiktok.com/"
+# Lola's TikTok profile, e.g. "https://www.tiktok.com/@handle". The TikTok icon is hidden while this is empty.
+TIKTOK_URL = ""
+# Where Lola works: used in the business details Google reads.
+AREA_SERVED = ["Washington, DC", "Maryland", "Virginia"]
 
 IG_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>'
 TIKTOK_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1.084 -0.481 21.823 25.033" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>'
@@ -37,6 +47,35 @@ GIFT_ACTION = "Apply for the Christmas Gift"
 GIFT_FORM = "christmas-gift.html#apply"
 NAV = [("about.html", "About LLX"), ("services.html", "Services"), ("portfolio.html", "Portfolio"),
        ("inquiry.html", "Inquiry"), ("christmas-gift.html", "Christmas Gift")]
+
+# Lola's photographs have descriptive file names (they help image search): assets/img/<name>-<width>.webp
+FILES = {
+ "llx-lola": "lola-adeigbe-founder-creative-director",
+ "llx-first-dance": "first-dance-white-floral-arch-ballroom-wedding",
+ "llx-pf01": "ivory-wedding-florals-hillside-ceremony",
+ "llx-pf02": "white-ceremony-chairs-ivory-florals-hillside",
+ "llx-pf03": "tiered-white-wedding-cake-styled-table",
+ "llx-pf04": "tall-ivory-floral-centerpieces-reception",
+ "llx-pf05": "reception-tables-ivory-florals-clear-chairs",
+ "llx-pf06": "evening-lounge-draped-canopies-string-lights",
+ "llx-pf07": "peach-pink-floral-arrangement-candles",
+ "llx-pf08": "tropical-orange-pink-floral-centerpiece",
+ "llx-pf09": "tropical-florals-sage-linens-string-lights",
+ "llx-pf10": "tropical-orange-floral-arrangement-monstera",
+ "llx-pf14": "white-gold-ballroom-wedding-floral-arch",
+ "llx-pf16": "tall-white-floral-centerpiece-gold-table",
+ "llx-pf17": "gold-beaded-charger-wedding-place-setting",
+ "llx-pf18": "sweetheart-table-white-floral-arch",
+ "llx-pf19": "tall-white-florals-candles-gold-reception",
+ "llx-pf20": "white-floral-tree-gold-chairs-ballroom",
+ "llx-pf22": "pillar-candles-white-blooms-mirrored-table",
+ "llx-pf24": "white-lounge-florals-blue-lit-floral-wall",
+ "llx-pf25": "dessert-table-dark-florals-crystal-chandelier",
+ "llx-pf27": "white-floral-centerpieces-blue-lit-reception",
+ "llx-pf28": "crystal-draped-mirrored-column-reception",
+ "llx-pf29": "towering-white-floral-centerpiece-gold-stand",
+ "llx-pf30": "white-florals-candles-mirrored-stands",
+}
 
 # Stand-in photographs (see assets/img/credits.json). id: (width, height, largest file, alt)
 PHOTOS = {
@@ -88,8 +127,7 @@ def img(key, sizes, cls="frame__img", eager=False, extra=""):
     pid, w, h, widths, alt = PHOTOS[key]
 
     def src(width):
-        suffix = "" if width == 1280 else f"-{width}"
-        return f"assets/img/photo-{pid}{suffix}.jpg"
+        return f"assets/img/{FILES.get(pid, 'photo-' + pid)}-{width}.webp"
 
     srcset = ", ".join(f"{src(x)} {x}w" for x in widths)
     source = 'data-source="client"' if pid.startswith("llx") else 'data-source="stand-in" data-subject="stand-in"'
@@ -152,6 +190,14 @@ def hero(title, lead, photo, second, facts=(), primary=""):
 </section>'''
 
 
+SOCIALS = (f'<a href="{INSTAGRAM_URL}" aria-label="Lola Lux Experience on Instagram">{IG_ICON}</a>'
+           + (f'<a href="{TIKTOK_URL}" aria-label="Lola Lux Experience on TikTok">{TIKTOK_ICON}</a>' if TIKTOK_URL else ""))
+_contact = [f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else "",
+            f'<a href="tel:{re.sub(r"[^0-9+]", "", PHONE)}">{PHONE}</a>' if PHONE else "",
+            "Serving " + ", ".join(AREA_SERVED[:-1]) + " and " + AREA_SERVED[-1]]
+CONTACT = '<p class="footer__contact">' + " &middot; ".join(c for c in _contact if c) + "</p>"
+
+
 def footer(title=None, line="", photo=None, href=FORM, label=ACTION):
     if title is None:
         close = ""
@@ -177,10 +223,11 @@ def footer(title=None, line="", photo=None, href=FORM, label=ACTION):
         <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="about.html">About LLX</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li></ul></div>
         <div class="span-3 footer__col"><h3>See more</h3><ul><li><a href="inquiry.html">Inquiry</a></li><li><a href="christmas-gift.html">The Ultimate Christmas Gift</a></li></ul></div>
       </div>
+      {CONTACT}
       <div class="footer__legal">
         <span>&copy; 2026 {LEGAL}</span>
-        <div class="socials"><a href="{INSTAGRAM_URL}" aria-label="Instagram">{IG_ICON}</a><a href="{TIKTOK_URL}" aria-label="TikTok">{TIKTOK_ICON}</a></div>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+        <div class="socials">{SOCIALS}</div>
+        <a class="credits" href="credits.html">Photo credits</a>
       </div>
     </div>
   </div>
@@ -198,8 +245,24 @@ def keep_whole(html):
                    for i, x in enumerate(parts))
 
 
-def page(filename, title, description, body, foot, moment=False, cta=None):
+def url(filename):
+    """The page's full address on the live site ("" until SITE_URL is set)."""
+    if not SITE_URL:
+        return ""
+    return SITE_URL + "/" + ("" if filename == "index.html" else filename)
+
+
+def page(filename, title, description, body, foot, moment=False, cta=None, schema=(), index=True, base=False):
     cta = cta or button()
+    share = (SITE_URL + "/share.jpg") if SITE_URL else "share.jpg"
+    seo = []
+    if url(filename) and index:
+        seo += [f'<link rel="canonical" href="{url(filename)}">', f'<meta property="og:url" content="{url(filename)}">']
+    if not index:
+        seo.append('<meta name="robots" content="noindex">')
+    for data in schema:
+        seo.append('<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>")
+    seo = "\n".join(seo)
     body, foot = keep_whole(body), keep_whole(foot)
     preload = ('<script>document.documentElement.classList.add(\'mo-js\');setTimeout(()=>document.documentElement.classList.add(\'mo-safe\'),2500)</script>\n'
                '<link rel="modulepreload" href="assets/moments/moments.js">\n'
@@ -211,14 +274,26 @@ def page(filename, title, description, body, foot, moment=False, cta=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{'<base href="/">' if base else ""}
 <title>{title}</title>
 <meta name="description" content="{description}">
+{seo}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="{share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A couple's first dance beneath white floral arches, designed by Lola Lux Experience">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{share}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f7f3e8">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -248,6 +323,36 @@ def page(filename, title, description, body, foot, moment=False, cta=None):
 ''')
 
 
+# ---------- Business details for search engines (schema.org, read by Google) ----------
+def _plain(html):
+    return re.sub(r"<[^>]+>", "", html).replace("&rsquo;", "\u2019").replace("&ldquo;", "\u201c").replace("&rdquo;", "\u201d") \
+        .replace("&ndash;", "\u2013").replace("&amp;", "&").replace("&eacute;", "\u00e9")
+
+
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": NAME,
+    "legalName": LEGAL,
+    "description": "Luxury event design and floral artistry studio for weddings and celebrations.",
+    "slogan": "Extraordinary by design. Unforgettable by experience.",
+    "foundingDate": "2019",
+    "founder": {"@type": "Person", "name": "Elizabeth \u201cLola\u201d Adeigbe", "jobTitle": "Founder & Creative Director"},
+    "areaServed": [{"@type": "AdministrativeArea", "name": a} for a in AREA_SERVED],
+    "priceRange": "$$$$",
+    "sameAs": [u for u in (INSTAGRAM_URL, TIKTOK_URL) if u],
+    "knowsAbout": ["Wedding design", "Event design", "Floral design", "Floral installations", "Tablescape styling",
+                   "Event draping", "Event lighting"],
+    "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
+                   for n in ("Floral Design & Artistry", "Full Event Design & Conceptualization")],
+}
+if SITE_URL:
+    BUSINESS.update({"url": SITE_URL + "/", "image": SITE_URL + "/share.jpg", "logo": SITE_URL + "/apple-touch-icon.png"})
+if EMAIL:
+    BUSINESS["email"] = EMAIL
+if PHONE:
+    BUSINESS["telephone"] = PHONE
+
 # ---------- Home ----------
 def card(href, photo, name, line, num):
     return f'''<a class="card card--open span-4" href="{href}">
@@ -257,9 +362,9 @@ def card(href, photo, name, line, num):
 
 
 # The landing photograph is Lola's own (from her website doc): the words sit over the light drapes.
-FIRST_DANCE = ('<img class="hero__bg" src="assets/img/llx-first-dance-1440.jpg" '
-               'srcset="assets/img/llx-first-dance-640.jpg 640w, assets/img/llx-first-dance-960.jpg 960w, '
-               'assets/img/llx-first-dance-1440.jpg 1440w, assets/img/llx-first-dance-2048.jpg 2048w" '
+FIRST_DANCE = ('<img class="hero__bg" src="assets/img/first-dance-white-floral-arch-ballroom-wedding-1440.webp" '
+               'srcset="assets/img/first-dance-white-floral-arch-ballroom-wedding-640.webp 640w, assets/img/first-dance-white-floral-arch-ballroom-wedding-960.webp 960w, '
+               'assets/img/first-dance-white-floral-arch-ballroom-wedding-1440.webp 1440w, assets/img/first-dance-white-floral-arch-ballroom-wedding-2048.webp 2048w" '
                'sizes="(max-width: 639px) 180vw, (max-width: 1023px) 140vw, 120vw" '
                'width="2048" height="1537" alt="A couple&rsquo;s first dance on a cloud of low fog, framed by white floral arches and ivory draping" '
                'fetchpriority="high" data-source="client">')
@@ -268,7 +373,7 @@ home = f'''<section class="hero hero--photo hero--llx" data-enter data-calm="rig
   <div class="wrap"><div class="hero-text">
     <div class="hero__text">
       <h1 id="hero-h">Extraordinary by design. <em>Unforgettable by experience.</em></h1>
-      <p class="t-lead">Lola Lux Experience is a luxury event design and floral artistry studio, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.</p>
+      <p class="t-lead">Lola Lux Experience is a luxury event design and floral artistry studio in Washington, DC, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.</p>
       <div class="btn-row">{button(label=BRAND_ACTION)}{button("secondary", "See the portfolio", "portfolio.html")}</div>
     </div>
   </div></div>
@@ -297,9 +402,10 @@ home += f'''
     </ol>
   </div>
 </section>'''
-page("index.html", f"{NAME}: luxury event design and floral artistry",
-     "Lola Lux Experience designs luxury events and floral experiences. Extraordinary by design, unforgettable by experience.",
-     home, footer("Our vision. Our artistry. <em>Endless possibilities.</em>", "Together, let&rsquo;s create something extraordinary.", "lights"), moment=True)
+page("index.html", f"Luxury Event Design & Florals in Washington, DC | {NAME}",
+     "Luxury wedding and event design and floral artistry in Washington, DC, Maryland and Virginia. Full event design, floral installations and tablescapes by Lola Lux Experience.",
+     home, footer("Our vision. Our artistry. <em>Endless possibilities.</em>", "Together, let&rsquo;s create something extraordinary.", "lights"), moment=True,
+     schema=[BUSINESS])
 
 # ---------- About LLX ----------
 about = hero("Meet Lola, <em>the designer</em>",
@@ -333,8 +439,8 @@ about += f'''
     </div>
   </div>
 </section>'''
-page("about.html", f"About LLX: {NAME}",
-     "Meet Elizabeth “Lola” Adeigbe, founder and creative director of Lola Lux Experience.",
+page("about.html", f"About Lola Adeigbe, Event Designer | {NAME}",
+     "Meet Elizabeth &ldquo;Lola&rdquo; Adeigbe, the Washington, DC event designer who founded Lola Lux Experience in 2019 to create luxury weddings and celebrations.",
      about, footer("Tell us about <em>your celebration</em>", "Share the celebration you envision in our inquiry form."))
 
 # ---------- Services ----------
@@ -352,7 +458,7 @@ DESIGN = ["Creative direction and conceptual development", "Custom color palette
           "Installation, styling and breakdown"]
 
 services = hero("Luxury event design <em>and floral artistry</em>",
-                "Two services: Floral Design &amp; Artistry, and Full Event Design &amp; Conceptualization.",
+                "Floral Design &amp; Artistry, and Full Event Design &amp; Conceptualization, for weddings and celebrations in Washington, DC, Maryland and Virginia.",
                 "cake", ("#floral", "Compare the services"), ("Florals only", "Full event design"))
 services += f'''
 <section class="section" id="floral" aria-labelledby="floral-h">
@@ -363,6 +469,7 @@ services += f'''
       <div class="span-6 svc-copy">
         {checks(FLORAL)}
         <p class="svc-note"><strong>Florals only.</strong> For clients, event planners and designers who want a dedicated floral design partner without full event design services.</p>
+        <p class="svc-link"><a href="portfolio.html#tropical">See floral work in the portfolio</a></p>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">{img("garden", "(max-width: 639px) 100vw, 50vw")}</div>
     </div>
@@ -373,7 +480,7 @@ services += f'''
     {head("design-h", "Full Event Design &amp; Conceptualization", "From concept <em>to extraordinary</em>",
           "Our signature full service: the creative direction, design and visual execution of your entire event, in one cohesive and immersive environment.")}
     <div class="grid grid--top fill">
-      <div class="span-7 svc-copy">{checks(DESIGN)}</div>
+      <div class="span-7 svc-copy">{checks(DESIGN)}<p class="svc-link"><a href="portfolio.html#ballroom">See a full ballroom wedding design</a></p></div>
       <div class="frame frame--photo frame--fill span-5 start-8">{img("hall", "(max-width: 639px) 100vw, 40vw")}</div>
     </div>
   </div>
@@ -391,8 +498,8 @@ services += f'''
     </div>
   </div>
 </section>'''
-page("services.html", f"Services: {NAME}",
-     "Floral Design & Artistry, and Full Event Design & Conceptualization, by Lola Lux Experience.",
+page("services.html", f"Wedding & Event Design and Florals, DC, MD, VA | {NAME}",
+     "Luxury floral design and full event design for weddings and celebrations in Washington, DC, Maryland and Virginia: florals, installations, draping, lighting and tablescapes.",
      services, footer("Florals or <em>a full transformation</em>", "Tell us which you envision in our inquiry form."))
 
 
@@ -437,8 +544,8 @@ portfolio += f'''
     <div class="grid wall pf-grid pf-grid--rows">{strip([("pf27", 6), ("pf29", 3), ("pf30", 3), ("pf28", 3), ("pf24", 6), ("pf25", 3)])}</div>
   </div>
 </section>'''
-page("portfolio.html", f"Portfolio: {NAME}",
-     "Tablescapes, ceremony settings, florals and lighting designed by Lola Lux Experience.",
+page("portfolio.html", f"Wedding & Event Design Portfolio | {NAME}",
+     "See luxury weddings and events designed by Lola Lux Experience: ballroom weddings, floral arches, centerpieces, tropical florals and evening tablescapes.",
      portfolio, footer("Imagine <em>your celebration</em>", "Bring the pictures you love to your inquiry."))
 
 # ---------- Inquiry (the HoneyBook form, shown in a frame on the page) ----------
@@ -463,8 +570,8 @@ inquiry = f'''<section class="section inquiry" id="inquire" data-enter aria-labe
     </div>
   </div>
 </section>'''
-page("inquiry.html", f"Inquiry: {NAME}",
-     "Begin your experience with Lola Lux Experience: send an inquiry through the form.",
+page("inquiry.html", f"Book Your Event Design Consultation | {NAME}",
+     "Start your inquiry with Lola Lux Experience for luxury wedding and event design or florals in Washington, DC, Maryland and Virginia.",
      inquiry, footer(), cta=button(href="#inquire"))
 
 # ---------- The Ultimate Christmas Gift ----------
@@ -561,6 +668,9 @@ FAQ = [
     ("Will the winning couple be publicly announced?", ["No. To honor the winning couple&rsquo;s privacy and preserve the exclusivity of their wedding experience, Lola Lux Experience will not publicly announce their identity before their wedding has taken place, except where required by law.", "Following the wedding, their extraordinary experience may be showcased on our website and/or social media."]),
     ("How do we apply?", ["Complete The Ultimate Christmas Gift application on this page. Our team will review your application and contact you regarding your eligibility, wedding date availability and next steps."]),
 ]
+FAQ_SCHEMA = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": " ".join(_plain(x) for x in a)}}
+    for q, a in FAQ]}
 faq_items = "".join(
     '<div class="faq__item"><h3>' + q + '</h3>' + "".join(f"<p>{x}</p>" for x in a) + '</div>' for q, a in FAQ)
 
@@ -629,9 +739,10 @@ gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h"
     <div class="faq faq--two">{faq_items}</div>
   </div>
 </section>'''
-page("christmas-gift.html", f"The Ultimate Christmas Gift: {NAME}",
+page("christmas-gift.html", f"The Ultimate Christmas Gift for 2027 Couples | {NAME}",
      "15 couples marrying in 2027 secure their wedding with Lola Lux Experience; one receives a $30,000 wedding design experience.",
-     gift, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href="#apply", label=GIFT_ACTION), cta=apply)
+     gift, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href="#apply", label=GIFT_ACTION), cta=apply,
+     schema=[FAQ_SCHEMA])
 
 # ---------- Official terms for the Christmas Gift (text lives in christmas-gift-terms.md) ----------
 def md_terms(text):
@@ -670,7 +781,31 @@ credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" 
     {(ROOT / "credits-list.html").read_text()}
   </div>
 </section>'''
-page("credits.html", f"Photograph credits: {NAME}",
+page("credits.html", f"Photo credits | {NAME}",
      "Photographers, licences and source pages of the photographs on this website.",
-     credits, footer())
-print("built 9 pages")
+     credits, footer(), index=False)
+# ---------- Page not found (Vercel shows 404.html for any missing address) ----------
+missing = f'''<section class="section notfound" id="notfound" aria-labelledby="hero-h" style="height:auto">
+  <div class="wrap" style="height:auto">
+    <div class="section-head"><p class="eyebrow">Page not found</p>
+      <h1 id="hero-h">This page <em>has moved</em></h1>
+      <p>The page you were looking for isn&rsquo;t here. Start from the home page, or see Lola&rsquo;s work.</p></div>
+    <div class="btn-row notfound__row">{button(label="Go to the home page", href="index.html")}{button("secondary", "See the portfolio", "portfolio.html")}</div>
+  </div>
+</section>'''
+page("404.html", f"Page not found | {NAME}", "This page isn't here. Visit Lola Lux Experience's home page.",
+     missing, footer(), index=False, base=True)
+
+# ---------- robots.txt and sitemap.xml ----------
+PUBLIC = ["index.html", "about.html", "services.html", "portfolio.html", "inquiry.html", "christmas-gift.html",
+          "christmas-gift-terms.html"]
+robots = "User-agent: *\nAllow: /\n"
+if SITE_URL:
+    robots += f"\nSitemap: {SITE_URL}/sitemap.xml\n"
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{url(f)}</loc></url>\n" for f in PUBLIC) + "</urlset>\n")
+elif (ROOT / "sitemap.xml").exists():
+    (ROOT / "sitemap.xml").unlink()
+(ROOT / "robots.txt").write_text(robots)
+print("built 10 pages" + (", sitemap.xml" if SITE_URL else " (set SITE_URL for the sitemap and full addresses)") + " and robots.txt")
