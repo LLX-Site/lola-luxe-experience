@@ -338,7 +338,7 @@ page("about.html", f"About LLX: {NAME}",
 
 # ---------- Services ----------
 def checks(items):
-    return '<ul class="checks svc-list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+    return '<ul class="checks svc-list">' + "".join(f"<li><span>{i}</span></li>" for i in items) + "</ul>"
 
 
 FLORAL = ["Bespoke fresh and luxury silk floral arrangements", "Sculptural floral compositions",
@@ -439,8 +439,8 @@ page("portfolio.html", f"Portfolio: {NAME}",
      portfolio, footer("Imagine <em>your celebration</em>", "Bring the pictures you love to your inquiry."))
 
 # ---------- Inquiry (the HoneyBook form, shown in a frame on the page) ----------
-inquiry = f'''<section class="section inquiry" id="inquire" data-enter aria-labelledby="hero-h">
-  <div class="wrap">
+inquiry = f'''<section class="section inquiry" id="inquire" data-enter aria-labelledby="hero-h" style="height:auto">
+  <div class="wrap" style="height:auto">
     <div class="grid grid--top inquiry__grid">
       <div class="inquiry__copy span-5">
         <p class="eyebrow">Inquiry</p>
@@ -610,7 +610,7 @@ gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h"
 <section class="section ground-inverse" id="eligibility" aria-labelledby="eligibility-h">
   <div class="wrap">
     {head("eligibility-h", "Eligibility requirements", "Is this experience <em>for you?</em>")}
-    <ul class="checks elig-list">{"".join(f"<li>{e}</li>" for e in ELIGIBILITY)}</ul>
+    <ul class="checks elig-list">{"".join(f"<li><span>{e}</span></li>" for e in ELIGIBILITY)}</ul>
     <p class="elig-note">Limited to 15 approved couples, one entry per couple. Weddings over 200 guests may take part; design and production beyond the grand gift scope is quoted separately. <a href="christmas-gift-terms.html">Read the official terms and conditions</a>.</p>
   </div>
 </section>
