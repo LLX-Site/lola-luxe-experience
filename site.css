@@ -261,5 +261,15 @@ footer.closing .closing__cta > .close__media { min-height: clamp(110px, 14svh, 1
   .wall.pf-grid > figure { grid-column: auto; }
   .wall.pf-grid > figure.span-4 { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
-@media (max-width: 639px) { .pf-grid { column-gap: var(--s-3); row-gap: var(--s-3); } }
+@media (max-width: 639px) { .pf-grid { column-gap: var(--s-3); row-gap: var(--s-3); } .wall.pf-grid--rows > figure { aspect-ratio: 2 / 3; } .wall.pf-grid > figure.span-6 { aspect-ratio: 3 / 2; } }
 .hero-visual img[src*="llx-pf04"] { object-position: 50% 35%; }
+
+/* Portfolio rows of mixed widths: every frame in a row the same height, filled by its photograph */
+.grid.wall.pf-grid--rows { grid-auto-rows: clamp(280px, 56svh, 560px); }
+.pf-grid--rows > figure, .pf-grid--rows > figure.span-4 { aspect-ratio: auto; }
+@media (max-width: 1023px) {
+  .grid.wall.pf-grid--rows { grid-auto-rows: auto; grid-auto-flow: row dense; }
+  .wall.pf-grid--rows > figure { aspect-ratio: 4 / 5; }
+  .wall.pf-grid > figure.span-6 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+}
+.hero-visual img[src*="llx-pf19"] { object-position: 50% 40%; }
