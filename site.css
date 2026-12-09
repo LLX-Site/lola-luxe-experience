@@ -250,3 +250,16 @@ footer.closing .closing__cta > .close__media { min-height: clamp(110px, 14svh, 1
   .hero--llx .t-lead { font-size: 14px; }
   .hero--llx h1 { font-size: 33px; }
 }
+
+/* Portfolio: Lola's photographs on the page grid, tall frames, never shown larger than their files */
+.grid.wall.pf-grid { margin-block: auto; row-gap: var(--s-4); grid-template-rows: none; }
+.pf-grid > figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 2 / 3; }
+.pf-grid > figure.span-4 { aspect-ratio: auto; }
+.pf-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) {
+  .grid.wall.pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: none; }
+  .wall.pf-grid > figure { grid-column: auto; }
+  .wall.pf-grid > figure.span-4 { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 639px) { .pf-grid { column-gap: var(--s-3); row-gap: var(--s-3); } }
+.hero-visual img[src*="llx-pf04"] { object-position: 50% 35%; }
