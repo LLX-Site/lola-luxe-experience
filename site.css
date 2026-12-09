@@ -273,3 +273,15 @@ footer.closing .closing__cta > .close__media { min-height: clamp(110px, 14svh, 1
   .wall.pf-grid > figure.span-6 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 }
 .hero-visual img[src*="llx-pf19"] { object-position: 50% 40%; }
+
+/* inquiry page: the HoneyBook form in a frame beside the intro */
+.inquiry { padding-top: var(--s-7); }
+.inquiry__copy { display: grid; gap: var(--s-4); align-content: start; }
+.inquiry__rows { margin-top: var(--s-2); }
+.inquiry__more a, .inquiry__fallback a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.inquiry__form { min-height: 600px; padding: var(--s-4); border: 1px solid color-mix(in oklab, var(--brand-gold) 30%, transparent);
+  border-radius: var(--r-sm); background: #fbf8f0; }
+.inquiry__form iframe { display: block; width: 100%; }
+.inquiry__fallback { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+@media (min-width: 1024px) { .inquiry__copy { position: sticky; top: calc(var(--s-9, 96px)); } }
+@media (max-width: 1023px) { .inquiry__form { margin-top: var(--s-6); padding: var(--s-2); } }

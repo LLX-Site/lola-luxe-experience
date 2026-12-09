@@ -7,6 +7,14 @@ ROOT = Path(__file__).parent
 
 # The HoneyBook inquiry form (from Lola's website doc).
 HONEYBOOK_URL = "https://www.honeybook.com/widget/lola_lux_experience_llc_191881/cf_id/60db9cbbea2d043cbace2011"
+# HoneyBook's own embed for the same contact form: its script puts the form in a frame on the page and sizes it.
+# (The widget link above can't be framed directly: HoneyBook blocks that.)
+HONEYBOOK_PLACEMENT = "60db9cbbae00a30007f2b749"
+HONEYBOOK_EMBED = (f'<div class="hb-p-{HONEYBOOK_PLACEMENT}-1"></div>'
+                   '<script>(function(h,b,s,n,i,p,e,t){h._HB_=h._HB_||{};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";'
+                   't.async=!0;t.src=n;e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);})(window,document,"script",'
+                   '"https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js",'
+                   f'"{HONEYBOOK_PLACEMENT}");</script>')
 
 INSTAGRAM_URL = "https://www.instagram.com/llxexperience/"
 # TEMPORARY: replace with the company's TikTok profile, then rebuild.
@@ -21,7 +29,12 @@ RAFFLE_FORM_ENDPOINT = ""
 
 NAME = "Lola Lux Experience"
 LEGAL = "Lola Lux Experience LLC"
-ACTION = "Begin your experience"
+ACTION = "Start your inquiry"
+BRAND_ACTION = "Begin your experience"  # used once, in the home hero
+# Every inquiry button goes straight to the HoneyBook form, shown on the Inquiry page.
+FORM = "inquiry.html#inquire"
+GIFT_ACTION = "Apply for the Christmas Gift"
+GIFT_FORM = "christmas-gift.html#apply"
 NAV = [("about.html", "About LLX"), ("services.html", "Services"), ("portfolio.html", "Portfolio"),
        ("inquiry.html", "Inquiry"), ("christmas-gift.html", "Christmas Gift")]
 
@@ -90,7 +103,7 @@ ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path clas
          '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
 
 
-def button(kind="primary", label=ACTION, href="inquiry.html", more=""):
+def button(kind="primary", label=ACTION, href=FORM, more=""):
     arrow = ARROW if kind.startswith("primary") else ""
     return f'<a class="btn btn--{kind} {more}" href="{href}">{label}{arrow}</a>'
 
@@ -105,7 +118,7 @@ def head(hid, eyebrow, title, sub="", klass="section-head"):
     return f'<div class="{klass}"><p class="eyebrow">{eyebrow}</p><h2 id="{hid}">{title}</h2>{line}</div>'
 
 
-def header(current):
+def header(current, cta):
     links = "".join(
         f'<div class="nav__item"><a class="nav__link" href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></div>'
         for h, t in NAV)
@@ -114,13 +127,13 @@ def header(current):
     <a class="skip-link" href="#top">Skip to content</a>
     {LOGO}
     <nav class="nav__links" aria-label="Main">{links}</nav>
-    <div class="nav__actions">{button()}</div>
+    <div class="nav__actions">{cta}</div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>'''
 
 
-def hero(title, lead, photo, second, facts=()):
+def hero(title, lead, photo, second, facts=(), primary=""):
     strip = ("<ul class=\"hero-facts\">" + "".join(f"<li>{f}</li>" for f in facts) + "</ul>") if facts else ""
     return f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
@@ -128,7 +141,7 @@ def hero(title, lead, photo, second, facts=()):
       <div class="hero-copy span-5">
         <h1 id="hero-h">{title}</h1>
         <p class="t-lead">{lead}</p>
-        <div class="btn-row">{button()}{button("secondary", second[1], second[0])}</div>
+        <div class="btn-row">{primary}{button("secondary", second[1], second[0])}</div>
         {strip}
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">
@@ -139,17 +152,20 @@ def hero(title, lead, photo, second, facts=()):
 </section>'''
 
 
-def footer(title, line, photo=None, href="inquiry.html"):
-    if photo:
+def footer(title=None, line="", photo=None, href=FORM, label=ACTION):
+    if title is None:
+        close = ""
+        klass = "footer closing"
+    elif photo:
         close = f'''<div class="closing__cta close--photo">
-      <div class="section-head--split"><div><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button(href=href)}</div>
+      <div class="section-head--split"><div><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p class="t-lead">{line}</p></div>{button(label=label, href=href)}</div>
       <div class="close__media">{img(photo, "(max-width: 639px) 190vw, 100vw", cls="")}</div>
     </div>'''
         klass = "footer closing"
     else:
         close = f'''<div class="closing__cta close--type">
       <div class="section-head section-head--center"><p class="eyebrow">Next step</p><h2 id="close-h">{title}</h2><p>{line}</p></div>
-      <div class="btn-row">{button("primary", href=href, more="btn--xl")}</div>
+      <div class="btn-row">{button("primary", label, href, more="btn--xl")}</div>
     </div>'''
         klass = "footer closing"
     return f'''<footer class="{klass}" id="contact" aria-labelledby="close-h">
@@ -182,7 +198,8 @@ def keep_whole(html):
                    for i, x in enumerate(parts))
 
 
-def page(filename, title, description, body, foot, moment=False, bar=None):
+def page(filename, title, description, body, foot, moment=False, cta=None):
+    cta = cta or button()
     body, foot = keep_whole(body), keep_whole(foot)
     preload = ('<script>document.documentElement.classList.add(\'mo-js\');setTimeout(()=>document.documentElement.classList.add(\'mo-safe\'),2500)</script>\n'
                '<link rel="modulepreload" href="assets/moments/moments.js">\n'
@@ -216,12 +233,12 @@ def page(filename, title, description, body, foot, moment=False, bar=None):
 {preload}
 </head>
 <body>
-{header(filename)}
+{header(filename, cta)}
 <main id="top">
 {body}
 </main>
 {foot}
-<nav class="actionbar" aria-label="Quick actions">{bar or button()}</nav>
+<nav class="actionbar" aria-label="Quick actions">{cta}</nav>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
@@ -251,7 +268,7 @@ home = f'''<section class="hero hero--photo hero--llx" data-enter data-calm="rig
     <div class="hero__text">
       <h1 id="hero-h">Extraordinary by design. <em>Unforgettable by experience.</em></h1>
       <p class="t-lead">Lola Lux Experience is a luxury event design and floral artistry studio, founded in 2019 by Elizabeth &ldquo;Lola&rdquo; Adeigbe.</p>
-      <div class="btn-row">{button()}{button("secondary", "See the portfolio", "portfolio.html")}</div>
+      <div class="btn-row">{button(label=BRAND_ACTION)}{button("secondary", "See the portfolio", "portfolio.html")}</div>
     </div>
   </div></div>
 </section>'''
@@ -317,7 +334,7 @@ about += f'''
 </section>'''
 page("about.html", f"About LLX: {NAME}",
      "Meet Elizabeth “Lola” Adeigbe, founder and creative director of Lola Lux Experience.",
-     about, footer("Begin <em>your experience</em>", "Tell us about the celebration you envision."))
+     about, footer("Tell us about <em>your celebration</em>", "Share the celebration you envision in our inquiry form."))
 
 # ---------- Services ----------
 def checks(items):
@@ -375,7 +392,7 @@ services += f'''
 </section>'''
 page("services.html", f"Services: {NAME}",
      "Floral Design & Artistry, and Full Event Design & Conceptualization, by Lola Lux Experience.",
-     services, footer("Begin <em>your experience</em>", "Tell us whether you envision florals or a full transformation."))
+     services, footer("Florals or <em>a full transformation</em>", "Tell us which you envision in our inquiry form."))
 
 
 # ---------- Portfolio (Lola's own photographs, from her website doc) ----------
@@ -421,37 +438,31 @@ page("portfolio.html", f"Portfolio: {NAME}",
      "Tablescapes, ceremony settings, florals and lighting designed by Lola Lux Experience.",
      portfolio, footer("Imagine <em>your celebration</em>", "Bring the pictures you love to your inquiry."))
 
-# ---------- Inquiry ----------
-inquiry = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+# ---------- Inquiry (the HoneyBook form, shown in a frame on the page) ----------
+inquiry = f'''<section class="section inquiry" id="inquire" data-enter aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="hero-text grid hero-split">
-      <div class="hero-copy span-5">
+    <div class="grid grid--top inquiry__grid">
+      <div class="inquiry__copy span-5">
+        <p class="eyebrow">Inquiry</p>
         <h1 id="hero-h">Our vision. Our artistry. <em>Endless possibilities.</em></h1>
-        <p class="t-lead">Whether you envision a complete spatial transformation or a distinctive floral experience, we invite you to discover the artistry of Lola Lux Experience.</p>
-        <div class="btn-row">{button(href=HONEYBOOK_URL)}{button("secondary", "Compare the services", "services.html")}</div>
-        <ul class="hero-facts"><li>The inquiry form opens in HoneyBook</li></ul>
+        <p class="t-lead">Whether you envision a complete spatial transformation or a distinctive floral experience, tell us about your celebration in the form.</p>
+        <ul class="rows inquiry__rows">
+          <li><span class="rows__name">Floral Design &amp; Artistry</span><p>A dedicated floral design partner, for clients, planners and designers.</p></li>
+          <li><span class="rows__name">Full Event Design &amp; Conceptualization</span><p>Creative direction, design and visual execution of your entire event.</p></li>
+          <li><span class="rows__name">The Ultimate Christmas Gift</span><p>For couples marrying in 2027. <a href="christmas-gift.html#apply">Apply by December 25, 2026</a>.</p></li>
+        </ul>
+        <p class="inquiry__more"><a href="services.html">Compare the services</a></p>
       </div>
-      <div class="hero-visual frame frame--photo span-6 start-7">{img("altar", "(max-width: 639px) 190vw, 80vw", eager=True)}</div>
-    </div>
-  </div>
-</section>
-<section class="section ground-sage" id="choose" aria-labelledby="choose-h">
-  <div class="wrap">
-    {head("choose-h", "Choose your experience", "Which experience <em>fits your vision</em>")}
-    <div class="grid grid--top fill">
-      <ul class="rows span-6">
-        <li><span class="rows__name">Floral Design &amp; Artistry</span><p>A dedicated floral design partner, for clients, planners and designers.</p></li>
-        <li><span class="rows__name">Full Event Design &amp; Conceptualization</span><p>Creative direction, design and visual execution of your entire event.</p></li>
-        <li><span class="rows__name">The Ultimate Christmas Gift</span><p>For couples marrying in 2027. <a href="christmas-gift.html">Apply by December 25, 2026</a>.</p></li>
-      </ul>
-      <div class="frame frame--photo frame--fill span-6 start-7">{img("dining", "(max-width: 639px) 100vw, 50vw")}</div>
+      <div class="inquiry__form span-7 start-6">
+        {HONEYBOOK_EMBED}
+        <p class="inquiry__fallback">Form not showing? <a href="{HONEYBOOK_URL}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
     </div>
   </div>
 </section>'''
 page("inquiry.html", f"Inquiry: {NAME}",
-     "Begin your experience with Lola Lux Experience: send an inquiry through HoneyBook.",
-     inquiry, footer("Together, let&rsquo;s create <em>something extraordinary</em>", "The inquiry form opens in HoneyBook.", href=HONEYBOOK_URL),
-     bar=button(href=HONEYBOOK_URL))
+     "Begin your experience with Lola Lux Experience: send an inquiry through the form.",
+     inquiry, footer(), cta=button(href="#inquire"))
 
 # ---------- The Ultimate Christmas Gift ----------
 def field(name, label, error="", kind="text", required=True, auto="off", extra="", full=False):
@@ -550,7 +561,7 @@ FAQ = [
 faq_items = "".join(
     '<div class="faq__item"><h3>' + q + '</h3>' + "".join(f"<p>{x}</p>" for x in a) + '</div>' for q, a in FAQ)
 
-apply = button("primary", "Apply for the experience", "#apply")
+apply = button("primary", GIFT_ACTION, "#apply")
 gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text grid hero-split">
@@ -617,7 +628,7 @@ gift = f'''<section class="hero hero--split" data-enter aria-labelledby="hero-h"
 </section>'''
 page("christmas-gift.html", f"The Ultimate Christmas Gift: {NAME}",
      "15 couples marrying in 2027 secure their wedding with Lola Lux Experience; one receives a $30,000 wedding design experience.",
-     gift, footer("Begin <em>your experience</em>", "Questions about your 2027 wedding? Send an inquiry."), bar=apply)
+     gift, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href="#apply", label=GIFT_ACTION), cta=apply)
 
 # ---------- Official terms for the Christmas Gift (text lives in christmas-gift-terms.md) ----------
 def md_terms(text):
@@ -646,7 +657,8 @@ terms = f'''<section class="section terms" id="terms" aria-labelledby="terms-h" 
 </section>'''
 page("christmas-gift-terms.html", f"Official terms, The Ultimate Christmas Gift: {NAME}",
      "Official rules, eligibility requirements and terms and conditions of The Ultimate Christmas Gift.",
-     terms, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href="christmas-gift.html#apply"))
+     terms, footer("Apply for <em>the experience</em>", "Applications close December 25, 2026.", href=GIFT_FORM, label=GIFT_ACTION),
+     cta=button(label=GIFT_ACTION, href=GIFT_FORM))
 
 # ---------- Photograph credits (the list lives in credits-list.html) ----------
 credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" style="height:auto">
@@ -657,5 +669,5 @@ credits = f'''<section class="section" id="credits" aria-labelledby="credits-h" 
 </section>'''
 page("credits.html", f"Photograph credits: {NAME}",
      "Photographers, licences and source pages of the photographs on this website.",
-     credits, footer("Begin <em>your experience</em>", "Tell us about the celebration you envision."))
+     credits, footer())
 print("built 9 pages")

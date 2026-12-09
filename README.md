@@ -20,7 +20,7 @@ Then open http://localhost:8000. Don't hand-edit the built pages: a rebuild over
 
 ## Pages
 
-Home, About LLX, Services, Portfolio, Inquiry (button to HoneyBook), The Ultimate Christmas Gift
+Home, About LLX, Services, Portfolio, Inquiry (the HoneyBook form, embedded; every "Start your inquiry" button goes to it), The Ultimate Christmas Gift
 (with its application) and its official terms.
 
 ## Before launch
