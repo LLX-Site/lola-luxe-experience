@@ -35,3 +35,11 @@ You are the developer and the QA. Before you commit, open a PR, merge, or say a 
 - The HoneyBook widget link can't be shown in a frame on another site (HoneyBook sends `X-Frame-Options: SAMEORIGIN`).
   The Inquiry page uses HoneyBook's own embed script instead (`HONEYBOOK_EMBED` in `build.py`).
 - Don't submit the live HoneyBook form while testing. It sends Lola a real lead.
+
+## Portfolio photo viewer
+
+- Every portfolio photo is a `.pf-open` button. `assets/lightbox.js` (loaded only on pages that have one) opens it large,
+  with previous/next arrows, arrow keys, swipe on phones, and Escape, a click outside or the close button to close.
+- QA it: open a photo, step forward and back (including wrapping from the last photo to the first), then close it.
+  Do this at desktop and phone widths.
+- The browser may keep old CSS/JS while you test locally. Hard-reload before trusting what you see.

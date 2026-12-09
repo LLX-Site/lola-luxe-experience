@@ -205,6 +205,7 @@ def page(filename, title, description, body, foot, moment=False, cta=None):
                '<link rel="modulepreload" href="assets/moments/moments.js">\n'
                '<link rel="modulepreload" href="assets/moments/lib.js">\n'
                '<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">') if moment else ""
+    lightbox = '<script type="module" src="assets/lightbox.js"></script>\n' if "pf-open" in body else ""
     (ROOT / filename).write_text(f'''<!doctype html>
 <html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
@@ -242,7 +243,7 @@ def page(filename, title, description, body, foot, moment=False, cta=None):
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-</body>
+{lightbox}</body>
 </html>
 ''')
 
@@ -403,7 +404,9 @@ def strip(items):
         if n >= 4 or w > h:  # full width below 1024, or a landscape cropped into a tall frame
             return f"(max-width: 1023px) 100vw, {max(45, round(n / 12 * 90))}vw"
         return f"(max-width: 1023px) 50vw, {round(n / 12 * 90)}vw"
-    return "".join(f'<figure class="span-{n}">{img(k, sizes(k, n), cls="")}</figure>' for k, n in items)
+    # each photo is a button that opens it large in the photo viewer (assets/lightbox.js)
+    return "".join(f'<figure class="span-{n}"><button class="pf-open" type="button" aria-label="Enlarge photo: {PHOTOS[k][4]}">'
+                   f'{img(k, sizes(k, n), cls="")}</button></figure>' for k, n in items)
 
 
 portfolio = hero("A portfolio of <em>event design and florals</em>",
