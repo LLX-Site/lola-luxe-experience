@@ -53,6 +53,21 @@ PHOTOS = {
     "pf08": ("llx-pf08", 640, 960, [640], "A tropical centerpiece of orange and pink blooms over a set table"),
     "pf09": ("llx-pf09", 640, 960, [640], "Round tables with sage linens and tropical florals under string lights"),
     "pf10": ("llx-pf10", 640, 960, [640], "A tropical arrangement of orange blooms and monstera leaves"),
+    # the white-and-gold ballroom wedding
+    "pf14": ("llx-pf14", 1600, 1201, [800, 1600], "A couple under a white floral arch in an ivory-draped ballroom"),
+    "pf16": ("llx-pf16", 1000, 1331, [600, 1000], "A tall white floral centerpiece above a gold-set round table"),
+    "pf17": ("llx-pf17", 1000, 1331, [600, 1000], "A gold beaded charger and menu card at a place setting"),
+    "pf18": ("llx-pf18", 1600, 1201, [800, 1600], "A sweetheart table under a white floral arch"),
+    "pf19": ("llx-pf19", 1000, 1331, [600, 1000], "Tall white florals and candles over gold reception tables"),
+    "pf20": ("llx-pf20", 1000, 1331, [600, 1000], "A white floral tree over a table of gold chairs in an ivory ballroom"),
+    "pf22": ("llx-pf22", 1000, 1499, [600, 1000], "Pillar candles and white blooms on a mirrored table"),
+    # the evening reception
+    "pf24": ("llx-pf24", 1999, 1333, [800, 1999], "A white lounge with florals before a blue-lit floral wall"),
+    "pf25": ("llx-pf25", 1999, 1332, [800, 1999], "A dessert table before dark florals and a crystal chandelier"),
+    "pf27": ("llx-pf27", 1999, 1333, [800, 1999], "White floral centerpieces over a reception lit in blue"),
+    "pf28": ("llx-pf28", 1000, 1499, [600, 1000], "A crystal-draped mirrored column above reception tables"),
+    "pf29": ("llx-pf29", 1000, 1500, [600, 1000], "A towering white floral centerpiece on a gold stand"),
+    "pf30": ("llx-pf30", 1000, 1500, [600, 1000], "White florals and candles on mirrored stands at night"),
 }
 
 
@@ -366,25 +381,40 @@ page("services.html", f"Services: {NAME}",
 # ---------- Portfolio (Lola's own photographs, from her website doc) ----------
 def strip(items):
     """items: (photo key, columns of 12) on the page grid"""
-    return "".join(
-        f'<figure class="span-{n}">{img(k, f"(max-width: 639px) 50vw, (max-width: 1023px) 33vw, {round(n / 12 * 90)}vw", cls="")}</figure>'
-        for k, n in items)
+    def sizes(k, n):
+        _, w, h, _, _ = PHOTOS[k]
+        if n >= 4 or w > h:  # full width below 1024, or a landscape cropped into a tall frame
+            return f"(max-width: 1023px) 100vw, {max(45, round(n / 12 * 90))}vw"
+        return f"(max-width: 1023px) 50vw, {round(n / 12 * 90)}vw"
+    return "".join(f'<figure class="span-{n}">{img(k, sizes(k, n), cls="")}</figure>' for k, n in items)
 
 
 portfolio = hero("A portfolio of <em>event design and florals</em>",
                  "Tablescapes, ceremony settings, florals and lighting from celebrations large and small.",
-                 "pf04", ("#ivory", "See the work"))
+                 "pf19", ("#ballroom", "See the work"))
 portfolio += f'''
-<section class="section" id="ivory" aria-labelledby="ivory-h">
+<section class="section" style="--h: 2" id="ballroom" aria-labelledby="ballroom-h">
   <div class="wrap">
-    {head("ivory-h", "Ivory and white", "Ivory florals <em>and ceremony settings</em>")}
-    <div class="grid wall pf-grid">{strip([("pf01", 3), ("pf02", 3), ("pf05", 3), ("pf03", 3)])}</div>
+    {head("ballroom-h", "White and gold", "A white and gold <em>ballroom wedding</em>")}
+    <div class="grid wall pf-grid pf-grid--rows">{strip([("pf14", 6), ("pf16", 3), ("pf17", 3), ("pf22", 3), ("pf20", 3), ("pf18", 6)])}</div>
   </div>
 </section>
 <section class="section ground-inverse" id="tropical" aria-labelledby="tropical-h">
   <div class="wrap">
     {head("tropical-h", "Color after dark", "Tropical florals <em>and evening tablescapes</em>")}
     <div class="grid wall pf-grid pf-grid--mixed">{strip([("pf06", 4), ("pf08", 2), ("pf10", 2), ("pf07", 2), ("pf09", 2)])}</div>
+  </div>
+</section>
+<section class="section ground-sage" id="ivory" aria-labelledby="ivory-h">
+  <div class="wrap">
+    {head("ivory-h", "Ivory and white", "Ivory florals <em>and ceremony settings</em>")}
+    <div class="grid wall pf-grid">{strip([("pf01", 3), ("pf02", 3), ("pf05", 3), ("pf04", 3)])}</div>
+  </div>
+</section>
+<section class="section ground-inverse" style="--h: 2" id="glamour" aria-labelledby="glamour-h">
+  <div class="wrap">
+    {head("glamour-h", "Evening glamour", "Mirrors, crystal <em>and towering florals</em>")}
+    <div class="grid wall pf-grid pf-grid--rows">{strip([("pf27", 6), ("pf29", 3), ("pf30", 3), ("pf28", 3), ("pf24", 6), ("pf25", 3)])}</div>
   </div>
 </section>'''
 page("portfolio.html", f"Portfolio: {NAME}",
