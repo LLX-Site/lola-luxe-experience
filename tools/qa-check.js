@@ -31,7 +31,7 @@
     if (gap > 140) out.push(`${h.closest('section').id || '?'}: ${Math.round(gap)}px empty gap under the heading`);
   }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push('sideways scrolling');
-  const broken = [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src.split('/').pop());
+  const broken = [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.src.split('/').pop());
   if (broken.length) out.push('broken images: ' + broken.join(', '));
   const bar = document.querySelector('.actionbar a');
   const ctas = [...document.querySelectorAll('a.btn--primary')].filter(a => a.offsetParent && !a.closest('.actionbar'))
