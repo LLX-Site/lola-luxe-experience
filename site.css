@@ -44,8 +44,9 @@ header.nav { border-bottom-color: var(--brand-gold); }
 
 @media (min-width: 1024px) { .cards-3 > .card .frame { --ratio: 100%; } }
 
-/* very small phones: a section grows with what it holds instead of overlapping the next */
-@media (max-width: 359px) {
+/* phones: a section grows with what it holds instead of overlapping the next
+   (a fixed one-screen section let long lists and photos spill over the following section) */
+@media (max-width: 767px) {
   html body main#top > section.section { height: auto; min-height: 100svh; }
   html body main#top > section.section > .wrap { height: auto; }
   html body main#top .grid.fill { display: flex; flex-direction: column; flex: none; height: auto; }
@@ -285,3 +286,8 @@ footer.closing .closing__cta > .close__media { min-height: clamp(110px, 14svh, 1
 .inquiry__fallback { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
 @media (min-width: 1024px) { .inquiry__copy { position: sticky; top: calc(var(--s-9, 96px)); } }
 @media (max-width: 1023px) { .inquiry__form { margin-top: var(--s-6); padding: var(--s-2); } }
+
+/* portfolio: each gallery sits right under its heading; a fixed one- or two-screen section
+   left a large empty band between them when the photos were shorter than the screen */
+html body main#top > section.section:has(.pf-grid) { height: auto; min-height: 0; }
+html body main#top > section.section:has(.pf-grid) > .wrap { height: auto; }

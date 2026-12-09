@@ -1,0 +1,37 @@
+# Working on the Lola Lux Experience site
+
+Plain static site. Page text, links and photos live in `build.py`, styles in `site.css`.
+Run `python3 build.py` after every change, then serve with `python3 -m http.server 8000`.
+Never hand-edit the built `.html` pages, because the next build overwrites them.
+
+## QA after every update (required)
+
+You are the developer and the QA. Before you commit, open a PR, merge, or say a change is done:
+
+1. Rebuild with `python3 build.py`.
+2. Open **every page**: index, about, services, portfolio, inquiry, christmas-gift, christmas-gift-terms and credits.
+   Check each one at **desktop (1440 and 1600 wide), tablet (768) and phone (375)**. QA the whole site, not only the page you changed:
+   section heights are shared, so a change on one page can break another.
+3. Run `tools/qa-check.js` on each page at each width. It flags content that spills out of its section,
+   empty gaps under headings, sideways scrolling and broken images. Fix everything it reports.
+4. Look at screenshots too. Scroll through each page. On the Inquiry page, scroll to the end of the HoneyBook form
+   and check that it doesn't run into the footer. Check that the phone action bar doesn't cover anything important.
+5. Click through the main buttons and check where they go (see below).
+6. Say what you checked and at which widths when you report back. If you couldn't check something, say so.
+
+## Layout pitfalls already hit
+
+- Every `main > section` is a fixed one or two screens tall (`--h`). Content that can be taller (a form, a long list
+  or a gallery) must let its section grow (`height:auto` on the section and its `.wrap`). Otherwise it spills over
+  the next section, or leaves a big empty band when it is shorter than the section.
+- Phones (767px and narrower) let every section grow; see the phone rule in `site.css`.
+- `.checks li` is a two-column grid. Wrap the item text in a `<span>`, or words like "Large-scale" break onto their own line.
+
+## Inquiry and calls to action
+
+- Every inquiry button says "Start your inquiry" and goes to `inquiry.html#inquire`.
+  "Begin your experience" is used once, in the home hero.
+- Christmas Gift buttons say "Apply for the Christmas Gift" and go to `christmas-gift.html#apply`.
+- The HoneyBook widget link can't be shown in a frame on another site (HoneyBook sends `X-Frame-Options: SAMEORIGIN`).
+  The Inquiry page uses HoneyBook's own embed script instead (`HONEYBOOK_EMBED` in `build.py`).
+- Don't submit the live HoneyBook form while testing. It sends Lola a real lead.
