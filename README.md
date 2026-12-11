@@ -29,7 +29,9 @@ Home, About LLX, Services, Portfolio, Inquiry (the HoneyBook form, embedded; eve
   Replace the other stand-in photographs in `assets/img/` with LLX event photographs, then update
   `credits-list.html` and rebuild. The Portfolio page uses only her photographs (`photo-llx-pf*`).
 - Fill in the launch settings at the top of `build.py` (`SITE_URL`, `EMAIL`, `PHONE`, `TIKTOK_URL`) and rebuild.
-- Christmas Gift: set `RAFFLE_FORM_ENDPOINT` in `build.py`, or applications are not received.
+- Christmas Gift: applications post to `api/christmas-gift.mjs` (a Vercel function), which emails each one to Lola
+  and a confirmation to the couple through Resend. Set `RESEND_API_KEY`, `GIFT_TO_EMAIL` and `GIFT_FROM_EMAIL`
+  in Vercel's environment variables and redeploy, or applications are not received.
   Have an attorney review the paid-entry raffle and the official terms before the campaign opens
   on December 20, 2026 (section 22 still says "proposed paid-entry structure").
 - Add the logo, domain and contact details.
